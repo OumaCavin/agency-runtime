@@ -1,0 +1,7 @@
+# Optional deployment target only.
+#
+# The agency-runtime package itself has no third party runtime dependencies
+# (see pyproject.toml). This file exists so that the Streamlit Community
+# Cloud deployment can install the package together with the front end.
+-e .
+streamlit>=1.36

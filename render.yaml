@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: agency-runtime
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: agency serve
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: AGENCY_HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: "3.11.9"
