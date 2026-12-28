@@ -1,0 +1,19 @@
+Agency Runtime
+Copyright (c) 2026 Cavin Otieno
+
+This product includes software developed by Cavin Otieno and published at
+https://github.com/OumaCavin/agency-runtime.
+
+The agent definition schema, the phase pipeline, the runbook roster model and
+the quality gate model implemented here were designed with reference to the
+open source project "The Agency" (agency-agents), created by Michael
+Sitarzewski and contributors, and distributed under the MIT License at
+https://github.com/OumaCavin/agency-agents.
+
+The upstream project is not bundled with this repository, and no upstream
+source file is redistributed here. The corpus in this repository was written
+from scratch for this project and is attributed to Cavin Otieno, while the
+doctrine it implements follows the upstream design so that the two systems
+remain interchangeable in spirit.
+
+Every agent definition in corpus/agents carries its own authorship metadata.
