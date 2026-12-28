@@ -81,6 +81,75 @@ when the application logs a console error or drops a request. A scheduled
 workflow refreshes them, so a broken build cannot sit in the repository next
 to a screenshot that still looks fine.
 
+## Architecture diagrams
+
+Every diagram lives as a raw Mermaid file under
+[docs/diagrams](docs/diagrams), so GitHub renders the file itself. The copies
+in this file are embedded from those files by
+[scripts/embed-diagrams.py](scripts/embed-diagrams.py), so the two cannot
+drift apart, and the continuous integration fails when they do.
+
+| Diagram | File | Shows |
+|---------|------|-------|
+| System context | [system-context.mmd](docs/diagrams/system-context.mmd) | The operator, the three interfaces, the engine, the corpus and the package |
+| Layered architecture | [layered-architecture.mmd](docs/diagrams/layered-architecture.mmd) | The five layers and the direction of the dependencies |
+| Runtime pipeline | [runtime-pipeline.mmd](docs/diagrams/runtime-pipeline.mmd) | The corpus, the catalogue, the team builder, the engine and the deliverables |
+| Phase flow | [pipeline-flow.mmd](docs/diagrams/pipeline-flow.mmd) | The phase loop, the gate, the retry budget and the escalation |
+| Gate evaluation | [gate-evaluation.mmd](docs/diagrams/gate-evaluation.mmd) | The seven criterion kinds and the pass, fail and skip outcomes |
+| Gate failure policy | [gate-failure-policy.mmd](docs/diagrams/gate-failure-policy.mmd) | The upstream rule for a failed gate, retried three times |
+| Handoff sequence | [handoff-sequence.mmd](docs/diagrams/handoff-sequence.mmd) | One phase from the orchestrator to the provider and the gate |
+| Team builder | [team-builder.mmd](docs/diagrams/team-builder.mmd) | The three activation rules and the intersection that forms a crew |
+| Run data flow | [run-data-flow.mmd](docs/diagrams/run-data-flow.mmd) | The data flow of one run, from the runbook to the package |
+| Run package | [run-package.mmd](docs/diagrams/run-package.mmd) | Every file the package writer produces |
+| Provider abstraction | [provider-abstraction.mmd](docs/diagrams/provider-abstraction.mmd) | The provider contract and its two implementations |
+| Dashboard architecture | [dashboard-architecture.mmd](docs/diagrams/dashboard-architecture.mmd) | The store abstraction, the panels and the markdown renderer |
+| Deployment topology | [deployment-topology.mmd](docs/diagrams/deployment-topology.mmd) | The pipelines and the four deployment surfaces |
+| Repository layout | [repository-layout.mmd](docs/diagrams/repository-layout.mmd) | The modules of the repository and what each one holds |
+
+The deployment topology that the workflows produce:
+
+```mermaid
+flowchart TB
+  repo["GitHub repository<br/>OumaCavin/agency-runtime"]
+
+  repo --> ciwf["CI workflow"]
+  repo --> pageswf["Pages workflow"]
+  repo --> shotswf["Screenshots workflow"]
+
+  ciwf --> checks["Corpus validation, repository check,<br/>79 tests on Python 3.9 to 3.12,<br/>commit message and author check"]
+  pageswf --> build["scripts/build-demo-site.py"]
+  build --> site["site/<br/>the static demo"]
+  site --> pages["GitHub Pages<br/>oumacavin.github.io/agency-runtime"]
+  site --> hosted["Hosted preview<br/>f3mpf20ft1sm8.space.mcode.io"]
+
+  shotswf --> capture["scripts/capture-screenshots.py"]
+  capture --> gallery["docs/screenshots/"]
+
+  repo --> streamlit["Streamlit Community Cloud<br/>main file streamlit_app.py"]
+  repo --> render["Render blueprint<br/>render.yaml"]
+  render --> service["Live API and dashboard<br/>agency serve"]
+```
+
+And the phase loop that every run walks through:
+
+```mermaid
+flowchart TD
+  start["Runbook selected"] --> crew["Crew resolved"]
+  crew --> phase{"Next phase of the runbook"}
+  phase -->|yes| produce["Every activated specialist produces its artefact"]
+  phase -->|no| write["Run package written"]
+  produce --> gate["Quality gate evaluated against the artefacts"]
+  gate --> verdict{"Gate verdict"}
+  verdict -->|pass| record["Phase recorded as passed"]
+  record --> phase
+  verdict -->|fail| attempts{"Attempts left in the retry budget"}
+  attempts -->|yes| feedback["Failure report attached to the request"]
+  feedback --> produce
+  attempts -->|no| escalate["Escalation raised to the owner"]
+  escalate --> owner["Owner decides: fix, descope, or accept with risk"]
+  owner --> stop["Run stops"]
+```
+
 ## Why this exists
 
 The [agency-agents](https://github.com/OumaCavin/agency-agents) project is a
@@ -155,8 +224,9 @@ Streamlit together.
 
 To publish it, open [share.streamlit.io](https://share.streamlit.io), choose
 **Deploy an app**, pick **OumaCavin/agency-runtime** and accept the defaults.
-The file is `streamlit_app.py`, the repository is the repository, and the
-branch is `main`. Every push to `main` redeploys the app. The front end is
+The main file path is `streamlit_app.py`, the requirements file path is
+`requirements.txt`, the branch is `main`, and every push to `main`
+redeploys the app. The front end is
 optional: the package itself still has no third party dependency, which is why
 Streamlit is only listed in `requirements.txt`.
 
@@ -194,37 +264,25 @@ Package  : .agency-runtime/runs/kisumu-health-access-platform-startup-mvp-...
 
 The package on disk is the deliverable of the run:
 
-```text
-package/
-  project-brief.md      the executive brief: status, decision, phases, crew
-  quality-gates.md      every gate, every criterion, every verdict
-  trace.md              the chronological execution trace
-  run.json              the machine readable run state
-  manifest.md           the index of the package
-  artifacts/            one file per artefact, named by its id
-  handoffs/             one handoff document per specialist boundary
+```mermaid
+flowchart TD
+  pkg["Run package"] --> brief["project-brief.md<br/>the executive brief"]
+  pkg --> gates["quality-gates.md<br/>every gate, criterion and verdict"]
+  pkg --> trace["trace.md<br/>the chronological execution trace"]
+  pkg --> state["run.json<br/>the machine readable run state"]
+  pkg --> manifest["manifest.md<br/>the index of the package"]
+  pkg --> artefacts["artifacts/<br/>one file per artefact, named by id"]
+  pkg --> handoffs["handoffs/<br/>one document per specialist boundary"]
 ```
 
 ## How it works
 
-```text
-corpus/                 the agents, the divisions, the phases, the runbooks
-  agents/<division>/*.md
-  divisions.json
-  playbooks/phase-*.json
-  runbooks.json
-      |
-      v
-catalogue        parses and validates the roster
-      |
-      v
-team builder     resolves the roster into an activated crew
-      |
-      v
-phase engine     runs the phases, holds the gates, escalates on failure
-      |
-      v
-deliverables     writes the brief, the gate report, the trace, the artefacts
+```mermaid
+flowchart TD
+  corpus["corpus/<br/>the agents, the divisions, the phases, the runbooks"] --> catalogue["Catalogue<br/>parses and validates the roster"]
+  catalogue --> builder["Team builder<br/>resolves the roster into an activated crew"]
+  builder --> engine["Phase engine<br/>runs the phases, holds the gates,<br/>escalates on failure"]
+  engine --> deliverables["Deliverables<br/>writes the brief, the gate report,<br/>the trace, the artefacts"]
 ```
 
 ### The pipeline
@@ -378,22 +436,29 @@ skipped when Streamlit is not installed.
 
 ## Project layout
 
-```text
-corpus/                      the agent roster, the divisions, the phases, the runbooks
-src/agency_runtime/
-  catalog/                   parsing and validation of the corpus
-  team/                      roster resolution and activation
-  orchestrator/              the phase engine, the handoff protocol, the providers
-  deliverables/              the package writer and the renderers
-  server/                    the JSON API and the dashboard
-  cli.py                     the command line interface
-streamlit_app.py             the optional Streamlit front end
-render.yaml                  the Render blueprint for the live engine
-scripts/                     corpus validation, commit and language checks, the demo,
-                             the static site builder, the screenshot capture
-tests/                       the test suite
-examples/                    a recorded run of the pipeline
-docs/screenshots/            the captured dashboard
+```mermaid
+flowchart TD
+  root["agency-runtime"] --> corpus["corpus/"]
+  corpus --> agents["agents/division/slug.md"]
+  corpus --> divisions["divisions.json"]
+  corpus --> playbooks["playbooks/phase-n.json"]
+  corpus --> runbooks["runbooks.json"]
+
+  root --> src["src/agency_runtime/"]
+  src --> catalog["catalog/"]
+  src --> team["team/"]
+  src --> orchestrator["orchestrator/"]
+  src --> deliverables["deliverables/"]
+  src --> server["server/"]
+  src --> cli["cli.py"]
+
+  root --> streamlitapp["streamlit_app.py"]
+  root --> renderfile["render.yaml"]
+  root --> scripts["scripts/"]
+  root --> tests["tests/"]
+  root --> examples["examples/"]
+  root --> docs["docs/"]
+  docs --> diagrams["docs/diagrams/"]
 ```
 
 ## License
