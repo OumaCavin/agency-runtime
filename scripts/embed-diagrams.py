@@ -5,9 +5,17 @@ The diagrams live in docs/diagrams as raw .mmd files. GitHub renders those
 files directly, and the documentation embeds the same files inside fenced
 blocks so they are readable in context as well.
 
-This script keeps the two in step. Run it without arguments to rewrite the
-documents, and with --check to fail when a document has drifted away from
-the diagram files.
+Every embedded diagram is preceded by a marker comment:
+
+    <!-- mermaid:name.mmd -->
+    `mermaid
+    ...the diagram...
+    `
+
+This script rewrites the content of each block from its diagram file, so the
+documents and the files cannot drift apart. Run it without arguments to
+rewrite the documents, and with --check to fail when a document has drifted
+away from the diagram files.
 """
 
 from __future__ import annotations
@@ -22,8 +30,8 @@ DIAGRAM_DIR = REPO_ROOT / "docs" / "diagrams"
 DOCUMENTS = ("README.md", "ARCHITECTURE.md", "UPSTREAM-NOTES.md")
 MARKER_PREFIX = "<!-- mermaid:"
 MARKER_SUFFIX = " -->"
-FENCE = "```mermaid"
-CLOSE_FENCE = "```"
+FENCE = "`mermaid"
+CLOSE_FENCE = "`"
 
 
 def find_markers(text: str) -> List[Tuple[int, int, str]]:
@@ -54,10 +62,26 @@ def render_block(name: str) -> str:
 
 
 def embed(text: str) -> str:
-    """Replace every marker in a document with the fenced diagram."""
+    """Refresh every embedded diagram from its diagram file."""
 
     for start, end, name in reversed(find_markers(text)):
-        text = text[:start] + render_block(name) + text[end:]
+        block = render_block(name)
+        head = text[:end]
+        tail = text[end:]
+        stripped = tail.lstrip("\n")
+        offset = len(tail) - len(stripped)
+        if stripped.startswith(FENCE):
+            closing = stripped.find("\n" + CLOSE_FENCE)
+            if closing == -1:
+                raise ValueError(f"unterminated mermaid block after {name}")
+            tail_end = end + offset + closing + 1 + len(CLOSE_FENCE)
+            remainder = text[tail_end:].lstrip("\n")
+        else:
+            remainder = stripped.lstrip("\n")
+        if remainder:
+            text = head + "\n\n" + block + "\n\n" + remainder
+        else:
+            text = head + "\n\n" + block + "\n"
     return text
 
 
