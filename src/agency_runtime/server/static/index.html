@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Runtime</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">AG</span>
+    <div>
+      <h1>Agency Runtime</h1>
+      <p>Turn a roster of AI specialists into a coordinated delivery pipeline.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main class="layout">
+  <section class="panel" id="roster-panel">
+    <div class="panel-head">
+      <h2>Roster</h2>
+      <input type="search" id="agent-search" placeholder="Search specialists" autocomplete="off">
+    </div>
+    <div class="chips" id="division-chips"></div>
+    <div class="scroll" id="agent-list"></div>
+  </section>
+
+  <section class="panel" id="ops-panel">
+    <div class="panel-head">
+      <h2>Runbooks</h2>
+      <span class="hint">Pick a scenario to assemble its crew.</span>
+    </div>
+    <div class="runbooks" id="runbook-list"></div>
+
+    <div id="team-view" class="hidden">
+      <div class="subhead">
+        <h3 id="team-title">Team</h3>
+        <button id="run-button" class="primary">Run the pipeline</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h4>Crew</h4>
+          <div id="crew-list" class="crew"></div>
+        </div>
+        <div>
+          <h4>Phase plan</h4>
+          <div id="plan-list" class="plan"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="run-view" class="hidden">
+      <div class="subhead">
+        <h3 id="run-title">Run</h3>
+        <span id="run-status" class="badge"></span>
+      </div>
+      <div id="run-summary" class="run-summary"></div>
+      <h4>Phases and gates</h4>
+      <div id="timeline" class="timeline"></div>
+      <div class="grid-2">
+        <div>
+          <h4>Artefacts</h4>
+          <div id="artifact-list" class="artifacts"></div>
+        </div>
+        <div>
+          <h4>Handoff log</h4>
+          <div id="handoff-list" class="handoffs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="viewer-panel">
+    <div class="panel-head">
+      <h2>Artefact</h2>
+      <button id="viewer-close" class="ghost">Close</button>
+    </div>
+    <div id="viewer" class="viewer">
+      <p class="empty">Select an artefact to read it.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
