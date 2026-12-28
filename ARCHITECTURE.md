@@ -4,6 +4,30 @@ This document describes how the Agency Runtime is put together and why each
 layer exists. For the analysis of the project the runtime is modelled on,
 see [UPSTREAM-NOTES.md](UPSTREAM-NOTES.md).
 
+<!-- mermaid:system-context.mmd -->
+
+`mermaid
+flowchart LR
+  operator["Operator"] --> dashboard["Dashboard<br/>HTML, CSS, JavaScript"]
+  operator --> cli["Command line<br/>agency"]
+  operator --> streamlit["Streamlit front end<br/>streamlit_app.py"]
+
+  dashboard --> api["JSON API<br/>server/app.py"]
+  api --> engine["Runtime engine<br/>orchestrator"]
+  cli --> engine
+  streamlit --> engine
+
+  engine --> corpus["Corpus<br/>agents, divisions, playbooks, runbooks"]
+  engine --> provider["Provider<br/>deterministic or HTTP"]
+  provider --> model["OpenAI compatible<br/>chat completion endpoint"]
+  engine --> pkg["Run package<br/>brief, gate report, trace, artefacts, handoffs"]
+
+  classDef store fill:#1f2937,stroke:#60a5fa,color:#e5e7eb
+  classDef engineBox fill:#312e81,stroke:#818cf8,color:#e5e7eb
+  class corpus,pkg store
+  class engine,provider engineBox
+`
+
 ```mermaid
 flowchart LR
   operator["Operator"] --> dashboard["Dashboard<br/>HTML, CSS, JavaScript"]
@@ -26,6 +50,10 @@ flowchart LR
   class engine,provider engineBox
 ```
 
+`
+
+`
+
 ## Layers
 
 The runtime is five layers, each depending only on the ones below it.
@@ -41,6 +69,49 @@ The runtime is five layers, each depending only on the ones below it.
 The catalogue never imports from the orchestration layer. The orchestration
 layer never imports from the interface layer. That is what keeps the engine
 testable without a server and the server testable without a pipeline.
+
+<!-- mermaid:layered-architecture.mmd -->
+
+`mermaid
+flowchart TB
+  subgraph interface["Interface layer"]
+    cmd["cli.py"]
+    api["server/app.py"]
+    static["server/static"]
+    stapp["streamlit_app.py"]
+  end
+
+  subgraph deliverables["Deliverables layer"]
+    writer["deliverables/pipeline.py"]
+    render["deliverables/renderers.py"]
+  end
+
+  subgraph orchestration["Orchestration layer"]
+    engine["orchestrator/engine.py"]
+    handoff["orchestrator/handoff.py"]
+    providers["orchestrator/providers.py"]
+  end
+
+  subgraph team["Team layer"]
+    builder["team/builder.py"]
+  end
+
+  subgraph catalogue["Catalogue layer"]
+    loader["catalog/loader.py"]
+    models["catalog/models.py"]
+    frontmatter["catalog/frontmatter.py"]
+  end
+
+  corpus["corpus/ on disk"]
+
+  interface --> deliverables
+  interface --> orchestration
+  deliverables --> orchestration
+  orchestration --> team
+  orchestration --> catalogue
+  team --> catalogue
+  catalogue --> corpus
+`
 
 ```mermaid
 flowchart TB
@@ -82,6 +153,10 @@ flowchart TB
   team --> catalogue
   catalogue --> corpus
 ```
+
+`
+
+`
 
 ## The catalogue layer
 
@@ -138,6 +213,25 @@ the specialists the playbook calls on, the specialists the roster appointed,
 and the specialists whose activation rule permits the phase. The order of the
 roster is preserved, so the order of work is deterministic.
 
+<!-- mermaid:team-builder.mmd -->
+
+`mermaid
+flowchart LR
+  roster["Roster groups"] --> rule{"Activation rule"}
+  rule -->|always| always["Active in every phase"]
+  rule -->|phase from N| later["Active from phase N onward"]
+  rule -->|on-demand| optional["Active only where the playbook marks the specialist optional"]
+
+  playbook["Playbook active and on-demand list"] --> meet["Intersection of three sets"]
+  appointed["Specialists the roster appointed"] --> meet
+  always --> meet
+  later --> meet
+  optional --> meet
+
+  meet --> members["Members for the phase, in roster order"]
+  members --> order["Deterministic order of work"]
+`
+
 ```mermaid
 flowchart LR
   roster["Roster groups"] --> rule{"Activation rule"}
@@ -154,6 +248,10 @@ flowchart LR
   meet --> members["Members for the phase, in roster order"]
   members --> order["Deterministic order of work"]
 ```
+
+`
+
+`
 
 ## The orchestration layer
 
@@ -198,6 +296,38 @@ phase, otherwise the corpus is invalid; and the producing specialist must be
 absent from the activated crew, otherwise the criterion fails. A typo in a
 criterion identifier is caught by the loader, not silently skipped.
 
+<!-- mermaid:gate-evaluation.mmd -->
+
+`mermaid
+flowchart TD
+  criterion["One gate criterion evaluated"] --> kind{"Criterion kind"}
+  kind -->|artifact| a1["Artefact declared by the phase"]
+  kind -->|min-length| l1["Artefact length against the minimum"]
+  kind -->|min-items| i1["Deliverables section against the minimum"]
+  kind -->|section| s1["Required heading present"]
+  kind -->|contains| c1["Required string present"]
+  kind -->|not-contains| n1["Forbidden string absent"]
+  kind -->|count| t1["Artefacts produced against the minimum"]
+
+  a1 --> producer{"Producer activated in this phase?"}
+  producer -->|no| skip["Outcome: skip"]
+  producer -->|yes| pass["Outcome: pass"]
+  l1 --> pass
+  i1 --> pass
+  s1 --> pass
+  c1 --> pass
+  n1 --> pass
+  t1 --> pass
+
+  a1 -.-> fail["Outcome: fail"]
+  l1 -.-> fail
+  i1 -.-> fail
+  s1 -.-> fail
+  c1 -.-> fail
+  n1 -.-> fail
+  t1 -.-> fail
+`
+
 ```mermaid
 flowchart TD
   criterion["One gate criterion evaluated"] --> kind{"Criterion kind"}
@@ -228,6 +358,10 @@ flowchart TD
   t1 -.-> fail
 ```
 
+`
+
+`
+
 ### Handoffs
 
 `orchestrator/handoff.py` defines the transfer of work between two
@@ -238,6 +372,38 @@ of the upstream handoff template.
 Every handoff is generated, never typed. That is the point: a specialist
 cannot be handed a task without the context, the acceptance criteria and the
 quality bar, because the runtime constructs the envelope.
+
+<!-- mermaid:handoff-sequence.mmd -->
+
+`mermaid
+sequenceDiagram
+  autonumber
+  participant O as Agents Orchestrator
+  participant T as Team builder
+  participant P as Provider
+  participant S as Specialist
+  participant G as Quality gate
+  participant D as Deliverables writer
+
+  O->>T: resolve the crew for the phase
+  T-->>O: activated members in roster order
+  loop for each activated specialist
+    O->>S: handoff envelope with context and acceptance criteria
+    O->>P: artefact request with the upstream inputs
+    P-->>O: artefact content
+    O->>O: store the artefact and its metadata
+  end
+  O->>G: evaluate the phase gate against the artefacts
+  G-->>O: verdict with every criterion outcome
+  alt gate passes
+    O->>D: phase recorded as passed
+  else gate fails and attempts remain
+    O->>P: repeat with the failure report attached
+  else retry budget exhausted
+    O->>D: escalation written into the package
+  end
+  O->>D: write the run package
+`
 
 ```mermaid
 sequenceDiagram
@@ -268,6 +434,10 @@ sequenceDiagram
   end
   O->>D: write the run package
 ```
+
+`
+
+`
 
 ### Providers
 
@@ -300,6 +470,28 @@ the tests depend on them:
   the artefact gains a remediation section that answers each blocking
   criterion. A criterion on length can therefore pass on the second attempt.
 
+<!-- mermaid:provider-abstraction.mmd -->
+
+`mermaid
+flowchart TB
+  request["AgentRequest<br/>definition, task, phase context,<br/>upstream inputs, criteria, feedback"] --> protocol["Provider protocol<br/>complete returns an AgentResponse"]
+  protocol --> deterministic["Deterministic provider"]
+  protocol --> http["HTTP provider"]
+
+  deterministic --> d1["No network needed"]
+  deterministic --> d2["Fixed sections: context, objective,<br/>approach, deliverables, criteria,<br/>risks, decision, evidence, status"]
+  deterministic --> d3["Remediation section on a retry"]
+
+  http --> h1["OpenAI compatible chat completion"]
+  http --> h2["The definition becomes the system prompt"]
+
+  d1 --> response["AgentResponse<br/>content, provider, model"]
+  d2 --> response
+  d3 --> response
+  h1 --> response
+  h2 --> response
+`
+
 ```mermaid
 flowchart TB
   request["AgentRequest<br/>definition, task, phase context,<br/>upstream inputs, criteria, feedback"] --> protocol["Provider protocol<br/>complete returns an AgentResponse"]
@@ -319,6 +511,10 @@ flowchart TB
   h1 --> response
   h2 --> response
 ```
+
+`
+
+`
 
 ## The deliverables layer
 
@@ -357,6 +553,24 @@ The server keeps the runs it produced in memory and writes each package to
 the runs directory, so a run started from the browser is on disk in the same
 place as a run started from the command line.
 
+<!-- mermaid:dashboard-architecture.mmd -->
+
+`mermaid
+flowchart TB
+  browser["Browser"] --> page["static/index.html"]
+  page --> css["static/styles.css"]
+  page --> appjs["static/app.js"]
+  appjs --> store["Store abstraction"]
+  store -->|live mode| api["/api/ endpoints on the local server"]
+  store -->|static mode| baked["data/site.json"]
+  appjs --> markdown["static/markdown.js"]
+  markdown --> panels["Roster, scenarios, runs, inspector"]
+  api --> panels
+  baked --> panels
+  panels --> chrome["Toasts, skeletons, keyboard shortcuts,<br/>responsive grid"]
+  favicon["static/favicon.svg"] --> page
+`
+
 ```mermaid
 flowchart TB
   browser["Browser"] --> page["static/index.html"]
@@ -373,7 +587,32 @@ flowchart TB
   favicon["static/favicon.svg"] --> page
 ```
 
+`
+
+`
+
 ## Data flow of one run
+
+<!-- mermaid:run-data-flow.mmd -->
+
+`mermaid
+flowchart TD
+  slug["Runbook slug"] --> scenario["catalog.runbook: scenario and phases"]
+  scenario --> built["team.build_team: crew with activation rules"]
+  built --> phases{"For each phase"}
+  phases -->|yes| playbook["catalog.playbooks: the phase playbook"]
+  playbook --> members["team.members_for_phase: activated members"]
+  members --> envelope["build_handoff: the transfer envelope"]
+  envelope --> request["provider.complete: the artefact"]
+  request --> stored["artifacts: content by artefact id"]
+  stored --> gate["evaluate_gate: the verdict"]
+  gate --> again{"Verdict fails and attempts remain?"}
+  again -->|yes| feedback["Feedback: the failed criteria"]
+  feedback --> request
+  again -->|no| escalate["Escalation written"]
+  phases -->|no| package["write_package"]
+  package --> files["Brief, gate report, trace, run.json, artefacts, handoffs"]
+`
 
 ```mermaid
 flowchart TD
@@ -393,6 +632,10 @@ flowchart TD
   phases -->|no| package["write_package"]
   package --> files["Brief, gate report, trace, run.json, artefacts, handoffs"]
 ```
+
+`
+
+`
 
 ## Diagrams
 
