@@ -9,11 +9,10 @@ flowchart TB
   pageswf --> build["scripts/build-demo-site.py"]
   build --> site["site/<br/>the static demo"]
   site --> pages["GitHub Pages<br/>oumacavin.github.io/agency-runtime"]
-  site --> hosted["Hosted preview<br/>f3mpf20ft1sm8.space.mcode.io"]
 
   shotswf --> capture["scripts/capture-screenshots.py"]
   capture --> gallery["docs/screenshots/"]
 
-  repo --> streamlit["Streamlit Community Cloud<br/>main file streamlit_app.py"]
+  repo --> streamlit["Streamlit Community Cloud<br/>agency-runtime.streamlit.app"]
   repo --> render["Render blueprint<br/>render.yaml"]
   render --> service["Live API and dashboard<br/>agency serve"]
