@@ -1,0 +1,75 @@
+# Continuous integration for the agency runtime.
+#
+# Three jobs: the corpus and the repository hygiene, the test suite, and the
+# commit message format of every commit made by the project author.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Corpus and repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate the corpus
+        run: python3 scripts/validate-corpus.py
+
+      - name: Check the repository for forbidden content
+        run: python3 scripts/check-language.py
+
+  test:
+    name: Tests on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the package
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e .
+          python3 -m pip install pytest
+
+      - name: Compile every source file
+        run: python3 -m compileall -q src tests conftest.py
+
+      - name: Run the test suite
+        run: python3 -m pytest
+
+      - name: Run the demonstration pipeline
+        run: python3 scripts/demo.py
+
+  commit-messages:
+    name: Commit message format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check every commit message and author
+        run: ./scripts/check-commit-messages.sh
