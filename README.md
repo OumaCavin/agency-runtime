@@ -2,8 +2,28 @@
 
 > Turn a roster of AI specialists into a coordinated, gated delivery pipeline.
 
-The Agency Runtime reads a corpus of agent definitions, assembles a crew from
-a runbook roster, drives the work through a seven phase pipeline with quality
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)](https://commonmark.org)
+[![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![Render](https://img.shields.io/badge/Render-46E3B3?style=for-the-badge&logo=render&logoColor=white)](https://render.com)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-159957?style=for-the-badge&logo=githubpages&logoColor=white)](https://pages.github.com)
+
+[![Live dashboard](https://img.shields.io/badge/live%20dashboard-online-3ddc97?style=for-the-badge)](https://oumacavin.github.io/agency-runtime/)
+[![Hosted preview](https://img.shields.io/badge/hosted%20preview-online-3ddc97?style=for-the-badge)](https://f3mpf20ft1sm8.space.mcode.io/)
+[![Tests](https://img.shields.io/badge/tests-79%20passing-3ddc97?style=for-the-badge)](https://github.com/OumaCavin/agency-runtime/actions)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-f59e0b?style=for-the-badge)](https://github.com/OumaCavin/agency-runtime/blob/main/pyproject.toml)
+[![License](https://img.shields.io/badge/license-MIT-3ddc97?style=for-the-badge)](LICENSE)
+
+[![Deploy to Streamlit Cloud](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io)
+[![Deploy to Render](https://img.shields.io/badge/deploy%20to%20Render-46E3B3?style=for-the-badge&logo=render&logoColor=white)](https://render.com/deploy?repo=https://github.com/OumaCavin/agency-runtime)
+
+The Agency Runtime reads a corpus of agent definitions, assembles a crew from a
+runbook roster, drives the work through a seven phase pipeline with quality
 gates and handoffs between specialists, and writes out a reviewable package of
 deliverables.
 
@@ -12,7 +32,54 @@ retries a rejected phase with the failure report, escalates when the retry
 budget is exhausted, and produces the artefacts, the handoff documents, the
 gate report and the execution trace of the run.
 
-![Pipeline](https://img.shields.io/badge/pipeline-7%20phases-5b8cff) ![Tests](https://img.shields.io/badge/tests-79%20passing-3ddc97) ![Dependencies](https://img.shields.io/badge/dependencies-zero-f59e0b)
+## Live deployments
+
+| Surface | Address | What it runs | Availability |
+|---------|---------|--------------|--------------|
+| GitHub Pages | [oumacavin.github.io/agency-runtime](https://oumacavin.github.io/agency-runtime/) | The full dashboard, reading a baked run | Always on, rebuilt by CI on every push |
+| Hosted preview | [f3mpf20ft1sm8.space.mcode.io](https://f3mpf20ft1sm8.space.mcode.io/) | The same build on the platform hosting | Always on |
+| Streamlit Community Cloud | [Deploy the app](https://share.streamlit.io) | The live engine in a native Streamlit front end | Free tier, the app sleeps after twelve hours of inactivity |
+| Render | [Deploy the service](https://render.com/deploy?repo=https://github.com/OumaCavin/agency-runtime) | The live engine, its API and its dashboard | Free tier, the service spins down after fifteen minutes |
+
+The two always-on surfaces serve a static build of the interface, so they open
+instantly and never show a sleeping banner. The two live deployments run the
+engine itself. A free tier that sleeps is a property of the platform, not of
+the application, so the always-on link is the one to put in a demo.
+
+The hosted preview and the GitHub Pages build are produced from the same
+source and the same build script, so they cannot drift apart:
+
+```bash
+python3 scripts/build-demo-site.py   # writes site/
+```
+
+## Screenshots
+
+| The dashboard | Roster search |
+|---|---|
+| ![The dashboard](docs/screenshots/01-dashboard.png) | ![Filtering the roster](docs/screenshots/02-roster-filter.png) |
+
+| A delivery scenario | Its phase plan |
+|---|---|
+| ![Assembling a crew](docs/screenshots/03-scenario-crew.png) | ![The phase plan](docs/screenshots/04-phase-plan.png) |
+
+| A pipeline run | The full run |
+|---|---|
+| ![Running the pipeline](docs/screenshots/05-pipeline-run.png) | ![The whole run](docs/screenshots/06-pipeline-run-full.png) |
+
+| Inspecting an artefact | On a phone |
+|---|---|
+| ![The artefact viewer](docs/screenshots/07-artefact-viewer.png) | ![The mobile layout](docs/screenshots/08-mobile.png) |
+
+| The JSON API | The static build |
+|---|---|
+| ![The API](docs/screenshots/09-api.png) | ![The static demo](docs/screenshots/10-static-demo.png) |
+
+The images are produced by `scripts/capture-screenshots.py`, which starts the
+dashboard in process, drives it with a headless browser and fails the build
+when the application logs a console error or drops a request. A scheduled
+workflow refreshes them, so a broken build cannot sit in the repository next
+to a screenshot that still looks fine.
 
 ## Why this exists
 
@@ -61,6 +128,46 @@ agency serve --port 8765
 ```
 
 Then open <http://127.0.0.1:8765>.
+
+On a managed platform the service takes its interface and port from the
+environment, so the same command binds every interface on the port the
+platform assigns:
+
+```bash
+AGENCY_HOST=0.0.0.0 PORT=8000 agency serve
+```
+
+## Deployments
+
+### GitHub Pages
+
+The Pages workflow builds the static demo and publishes it on every push to
+`main`. It is configured in [.github/workflows/pages.yml](.github/workflows/pages.yml)
+and needs no secrets beyond the repository itself.
+
+### Streamlit Community Cloud
+
+The repository carries a native Streamlit front end in
+[streamlit_app.py](streamlit_app.py), which loads the same corpus, assembles
+the same crews, runs the same pipeline and offers the run package for
+download. [requirements.txt](requirements.txt) installs the package and
+Streamlit together.
+
+To publish it, open [share.streamlit.io](https://share.streamlit.io), choose
+**Deploy an app**, pick **OumaCavin/agency-runtime** and accept the defaults.
+The file is `streamlit_app.py`, the repository is the repository, and the
+branch is `main`. Every push to `main` redeploys the app. The front end is
+optional: the package itself still has no third party dependency, which is why
+Streamlit is only listed in `requirements.txt`.
+
+### Render
+
+[render.yaml](render.yaml) is a Render blueprint for the live engine rather
+than the Streamlit front end. It installs the package, starts the API and the
+dashboard with `agency serve`, binds every interface through `AGENCY_HOST` and
+lets Render assign the port. The health check is `/api/health`. Connect the
+repository to Render and the blueprint is picked up automatically, and every
+push redeploys the service.
 
 ## What a run produces
 
@@ -250,6 +357,8 @@ agency run startup-mvp --project "My Project" --provider http
 | `AGENCY_API_BASE` | Endpoint for the HTTP provider | none |
 | `AGENCY_API_KEY` | Credential for the HTTP provider | none |
 | `AGENCY_MODEL` | Model for the HTTP provider | none |
+| `AGENCY_HOST` | Interface the dashboard binds | `127.0.0.1` |
+| `AGENCY_PORT`, `PORT` | Port the dashboard binds | `8765` |
 
 ## Development
 
@@ -264,7 +373,8 @@ make check       lint, validate and test
 
 The test suite holds seventy nine tests covering the catalogue, the team
 builder, the engine, the providers, the deliverables, the command line
-interface and the HTTP API.
+interface and the HTTP API. Two more cover the Streamlit front end and are
+skipped when Streamlit is not installed.
 
 ## Project layout
 
@@ -277,9 +387,13 @@ src/agency_runtime/
   deliverables/              the package writer and the renderers
   server/                    the JSON API and the dashboard
   cli.py                     the command line interface
-scripts/                     corpus validation, commit and language checks, the demo
+streamlit_app.py             the optional Streamlit front end
+render.yaml                  the Render blueprint for the live engine
+scripts/                     corpus validation, commit and language checks, the demo,
+                             the static site builder, the screenshot capture
 tests/                       the test suite
 examples/                    a recorded run of the pipeline
+docs/screenshots/            the captured dashboard
 ```
 
 ## License
