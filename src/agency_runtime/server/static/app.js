@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var MODE = document.documentElement.getAttribute("data-mode") || "live";
+
   var state = {
     divisions: [],
     agents: [],
@@ -8,16 +10,14 @@
     selected: null,
     run: null,
     division: "all",
-    query: ""
+    query: "",
+    tab: "crew",
+    busy: false
   };
 
-  function el(id) { return document.getElementById(id); }
+  /* ---------- dom helpers ---------- */
 
-  function api(path, options) {
-    return fetch(path, options || {}).then(function (response) {
-      return response.json();
-    });
-  }
+  function el(id) { return document.getElementById(id); }
 
   function node(tag, className, text) {
     var element = document.createElement(tag);
@@ -26,15 +26,121 @@
     return element;
   }
 
+  function clear(container) {
+    while (container.firstChild) { container.removeChild(container.firstChild); }
+    return container;
+  }
+
+  function skeleton(container, count) {
+    clear(container);
+    for (var index = 0; index < (count || 3); index += 1) {
+      container.appendChild(node("div", "skeleton"));
+    }
+  }
+
+  /* ---------- toasts ---------- */
+
+  function toast(message, kind) {
+    var host = el("toast-host");
+    var item = node("div", "toast " + (kind || ""), message);
+    host.appendChild(item);
+    window.setTimeout(function () {
+      if (item.parentNode) { item.parentNode.removeChild(item); }
+    }, 5200);
+  }
+
+  /* ---------- data store ---------- */
+
+  function api(path) {
+    return fetch(path, { headers: { "Accept": "application/json" } }).then(function (response) {
+      if (!response.ok) { throw new Error("Request failed: " + response.status); }
+      return response.json();
+    });
+  }
+
+  function createStore() {
+    if (MODE === "static") {
+      var site = null;
+      function load() {
+        if (!site) { site = fetch("data/site.json").then(function (r) { return r.json(); }); }
+        return site;
+      }
+      return {
+        mode: "static",
+        stats: function () { return load().then(function (d) { return d.stats; }); },
+        divisions: function () { return load().then(function (d) { return d.divisions; }); },
+        agents: function () { return load().then(function (d) { return d.agents; }); },
+        runbooks: function () { return load().then(function (d) { return d.runbooks; }); },
+        runbook: function (slug) {
+          return load().then(function (d) {
+            var found = null;
+            d.runbooks.forEach(function (item) { if (item.slug === slug) { found = item; } });
+            return found;
+          });
+        },
+        runs: function () { return load().then(function (d) { return d.runs; }); },
+        run: function () { return load().then(function (d) { return d.run; }); },
+        start: function () {
+          return load().then(function (d) {
+            return d.run;
+          });
+        },
+        artifact: function (runId, artifactId) {
+          return load().then(function (d) {
+            return {
+              id: artifactId,
+              meta: d.run.artifact_meta[artifactId] || {},
+              content: d.run.artifacts_content[artifactId] || ""
+            };
+          });
+        }
+      };
+    }
+    return {
+      mode: "live",
+      stats: function () { return api("/api/catalog"); },
+      divisions: function () { return api("/api/divisions").then(function (d) { return d.divisions; }); },
+      agents: function (division, query) {
+        var url = "/api/agents";
+        var parts = [];
+        if (division) { parts.push("division=" + encodeURIComponent(division)); }
+        if (query) { parts.push("q=" + encodeURIComponent(query)); }
+        if (parts.length) { url += "?" + parts.join("&"); }
+        return api(url).then(function (d) { return d.agents; });
+      },
+      runbooks: function () { return api("/api/runbooks").then(function (d) { return d.runbooks; }); },
+      runbook: function (slug) { return api("/api/runbooks/" + slug); },
+      runs: function () { return api("/api/runs").then(function (d) { return d.runs; }); },
+      run: function (id) { return api("/api/runs/" + id); },
+      start: function (runbook, project) {
+        return fetch("/api/runs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ runbook: runbook, project: project })
+        }).then(function (response) {
+          if (!response.ok) { throw new Error("The pipeline could not be started."); }
+          return response.json();
+        });
+      },
+      artifact: function (runId, artifactId) {
+        return api("/api/runs/" + runId + "/artifacts/" + artifactId);
+      }
+    };
+  }
+
+  var store = createStore();
+
+  /* ---------- rendering ---------- */
+
   function renderStats(stats) {
-    var container = el("stats");
-    container.innerHTML = "";
-    [
+    var container = clear(el("stats"));
+    var pairs = [
       ["specialists", stats.agents],
       ["divisions", stats.divisions],
-      ["runbooks", stats.runbooks],
+      ["scenarios", stats.runbooks],
       ["phases", stats.playbooks]
-    ].forEach(function (pair) {
+    ];
+    pairs.forEach(function (pair) {
       var stat = node("div", "stat");
       stat.appendChild(node("b", null, String(pair[1])));
       stat.appendChild(node("span", null, pair[0]));
@@ -42,82 +148,103 @@
     });
   }
 
+  function loadAgents() {
+    return store.agents(state.division === "all" ? null : state.division, state.query)
+      .then(function (agents) {
+        state.agents = agents;
+        renderAgents(agents);
+      })
+      .catch(function () {
+        renderAgents([]);
+      });
+  }
+
   function renderDivisions() {
-    var container = el("division-chips");
-    container.innerHTML = "";
+    var container = clear(el("division-chips"));
     var all = node("button", "chip" + (state.division === "all" ? " active" : ""), "All");
-    all.onclick = function () { state.division = "all"; renderDivisions(); renderAgents(); };
+    all.setAttribute("type", "button");
+    all.onclick = function () { state.division = "all"; renderDivisions(); loadAgents(); };
     container.appendChild(all);
+
     state.divisions.forEach(function (division) {
       var chip = node("button", "chip" + (state.division === division.key ? " active" : ""), division.label);
-      chip.onclick = function () { state.division = division.key; renderDivisions(); renderAgents(); };
+      chip.setAttribute("type", "button");
+      var count = node("span", "count", String(division.agent_count));
+      chip.appendChild(count);
+      chip.onclick = function () { state.division = division.key; renderDivisions(); loadAgents(); };
       container.appendChild(chip);
     });
   }
 
-  function renderAgents() {
+  function renderAgents(agents) {
     var container = el("agent-list");
-    container.innerHTML = "";
-    var needle = state.query.toLowerCase();
-    var matches = state.agents.filter(function (agent) {
-      if (state.division !== "all" && agent.division !== state.division) { return false; }
-      if (!needle) { return true; }
-      return (agent.name + " " + agent.description + " " + agent.slug + " " + agent.vibe).toLowerCase().indexOf(needle) >= 0;
-    });
-    if (!matches.length) {
-      container.appendChild(node("p", "empty", "No specialist matches that filter."));
+    clear(container);
+    agents = agents || state.agents || [];
+    if (!agents.length) {
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("strong", null, "No specialist matches"));
+      empty.appendChild(node("p", null, "Clear the search or pick another division."));
+      container.appendChild(empty);
       return;
     }
-    matches.forEach(function (agent) {
+    agents.forEach(function (agent) {
       var card = node("div", "agent");
       card.style.borderLeftColor = agent.color;
-      card.appendChild(node("h4", null, (agent.emoji || "") + "  " + agent.name));
+      card.setAttribute("tabindex", "0");
+      var title = node("h4", null, (agent.emoji || "") + "  " + agent.name);
+      card.appendChild(title);
       card.appendChild(node("div", "slug", agent.slug + "  -  " + agent.division));
       card.appendChild(node("p", null, agent.description));
+      if (agent.vibe) { card.appendChild(node("div", "vibe", agent.vibe)); }
+      card.onclick = function () { openAgent(agent); };
+      card.onkeydown = function (event) {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openAgent(agent); }
+      };
       container.appendChild(card);
     });
   }
 
   function renderRunbooks() {
-    var container = el("runbook-list");
-    container.innerHTML = "";
+    var container = clear(el("runbook-list"));
     state.runbooks.forEach(function (runbook) {
       var card = node("div", "runbook" + (state.selected === runbook.slug ? " selected" : ""));
+      card.setAttribute("tabindex", "0");
       card.appendChild(node("h4", null, runbook.title));
       card.appendChild(node("div", "meta", runbook.mode + "  -  " + runbook.duration + "  -  " + runbook.roster.length + " teams"));
       card.appendChild(node("p", null, runbook.summary));
       card.onclick = function () { selectRunbook(runbook.slug); };
+      card.onkeydown = function (event) {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectRunbook(runbook.slug); }
+      };
       container.appendChild(card);
     });
   }
 
-  function selectRunbook(slug) {
-    state.selected = slug;
-    renderRunbooks();
-    api("/api/runbooks/" + slug).then(function (payload) {
-      el("team-view").classList.remove("hidden");
-      el("team-title").textContent = "Crew for " + payload.title;
-      renderCrew(payload.team);
-      renderPlan(payload.plan);
-    });
-  }
-
   function renderCrew(team) {
-    var container = el("crew-list");
-    container.innerHTML = "";
+    var container = clear(el("crew-list"));
+    var current = "";
     team.members.forEach(function (member) {
+      if (member.group !== current) {
+        current = member.group;
+        var label = node("div", "muted", current + " (" + describeActivation(member.activation) + ")");
+        label.style.marginTop = "6px";
+        container.appendChild(label);
+      }
       var row = node("div", "crew-row");
       row.appendChild(node("div", null, member.name));
-      var activation = member.activation.kind;
-      if (activation === "phase") { activation = "phase " + member.activation.from_phase + "+"; }
-      row.appendChild(node("div", "muted", member.group + "  -  " + activation + "  -  " + member.division));
+      row.appendChild(node("div", "muted", member.division + "  -  " + member.slug));
       container.appendChild(row);
     });
   }
 
+  function describeActivation(activation) {
+    if (activation.kind === "phase") { return "from phase " + activation.from_phase; }
+    if (activation.kind === "on-demand") { return "on demand"; }
+    return "always";
+  }
+
   function renderPlan(plan) {
-    var container = el("plan-list");
-    container.innerHTML = "";
+    var container = clear(el("plan-list"));
     plan.forEach(function (entry) {
       var row = node("div", "plan-row");
       row.appendChild(node("div", null, "Phase " + entry.phase + "  -  " + entry.name));
@@ -127,65 +254,43 @@
     });
   }
 
-  function runPipeline() {
-    var button = el("run-button");
-    button.disabled = true;
-    button.textContent = "Running...";
-    api("/api/runs", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ runbook: state.selected, project: "Agency Runtime Demo" })
-    }).then(function (run) {
-      state.run = run;
-      renderRun(run);
-    }).catch(function (error) {
-      el("run-title").textContent = "Run failed";
-      el("run-status").textContent = String(error);
-    }).then(function () {
-      button.disabled = false;
-      button.textContent = "Run the pipeline";
-    });
-  }
-
   function renderRun(run) {
     el("run-view").classList.remove("hidden");
-    el("run-title").textContent = "Run " + run.run_id;
+    el("run-title").textContent = run.run_id;
     var status = el("run-status");
     status.textContent = run.status;
     status.className = "badge " + run.status;
 
-    var summary = el("run-summary");
-    summary.innerHTML = "";
-    [
+    var summary = clear(el("run-summary"));
+    var pairs = [
       ["status", run.status],
       ["phases", run.phases.length],
       ["artefacts", run.artifacts.length],
       ["handoffs", run.handoffs.length],
       ["crew", run.team.length]
-    ].forEach(function (pair) {
+    ];
+    pairs.forEach(function (pair) {
       var stat = node("div", "stat");
       stat.appendChild(node("b", null, String(pair[1])));
       stat.appendChild(node("span", null, pair[0]));
       summary.appendChild(stat);
     });
 
-    var timeline = el("timeline");
-    timeline.innerHTML = "";
+    var timeline = clear(el("timeline"));
     run.phases.forEach(function (phase) {
       var box = node("div", "phase");
       var head = node("div", "phase-head");
       head.appendChild(node("strong", null, "Phase " + phase.phase + "  -  " + phase.name));
-      var badge = node("span", "badge " + phase.status, phase.status);
-      head.appendChild(badge);
+      head.appendChild(node("span", "badge " + phase.status, phase.status));
       box.appendChild(head);
       box.appendChild(node("div", "objective", phase.objective));
       box.appendChild(node("div", "muted", "Crew: " + (phase.members.join(", ") || "none")));
+
       phase.gates.forEach(function (gate) {
-        var gateLine = node("div", "objective", "Gate " + gate.gate_id + " attempt " + gate.attempt + ": " + gate.status);
-        box.appendChild(gateLine);
+        box.appendChild(node("div", "muted", "Gate " + gate.gate_id + ", attempt " + gate.attempt + ": " + gate.status.toUpperCase()));
         var list = node("div", "criteria");
         gate.criteria.forEach(function (criterion) {
-          var row = node("div", "criterion");
+          var row = node("div", "criterion " + criterion.status);
           row.appendChild(node("b", null, criterion.status.toUpperCase()));
           row.appendChild(node("span", null, criterion.criterion_id + ": " + criterion.detail));
           list.appendChild(row);
@@ -195,48 +300,307 @@
       timeline.appendChild(box);
     });
 
-    var artifacts = el("artifact-list");
-    artifacts.innerHTML = "";
-    run.artifact_meta && Object.keys(run.artifact_meta).sort().forEach(function (id) {
+    var artefacts = clear(el("artifact-list"));
+    var ids = Object.keys(run.artifact_meta || {}).sort();
+    if (!ids.length) {
+      artefacts.appendChild(node("div", "muted", "No artefacts were produced."));
+    }
+    ids.forEach(function (id) {
       var meta = run.artifact_meta[id];
       var row = node("div", "artifact-row");
       row.appendChild(node("div", null, meta.title || id));
       row.appendChild(node("div", "muted", id + "  -  " + meta.agent_name));
       row.onclick = function () { openArtifact(run.run_id, id); };
-      artifacts.appendChild(row);
+      artefacts.appendChild(row);
     });
 
-    var handoffs = el("handoff-list");
-    handoffs.innerHTML = "";
-    run.handoffs.forEach(function (handoff) {
+    var handoffs = clear(el("handoff-list"));
+    run.handoffs.forEach(function (handoff, index) {
       var row = node("div", "handoff-row");
       row.appendChild(node("div", null, handoff.from_agent + "  ->  " + handoff.to_agent));
       row.appendChild(node("div", "muted", "phase " + handoff.phase + "  -  " + handoff.task_reference));
+      row.onclick = function () { openHandoff(handoff); };
       handoffs.appendChild(row);
     });
   }
 
-  function openArtifact(runId, artifactId) {
-    api("/api/runs/" + runId + "/artifacts/" + artifactId).then(function (payload) {
-      var viewer = el("viewer");
-      viewer.innerHTML = "";
-      viewer.appendChild(node("pre", null, payload.content));
-      viewer.scrollTop = 0;
+  function renderHistory(runs) {
+    var container = clear(el("run-history"));
+    if (!runs.length) {
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("strong", null, "No runs yet"));
+      empty.appendChild(node("p", null, "Pick a scenario and run the pipeline to produce one."));
+      container.appendChild(empty);
+      return;
+    }
+    runs.forEach(function (run) {
+      var row = node("div", "run-row");
+      row.appendChild(node("div", null, run.project));
+      row.appendChild(node("div", "muted", run.run_id));
+      row.appendChild(node("div", "muted", run.status + "  -  " + run.phases.length + " phases  -  " + run.artifacts.length + " artefacts"));
+      row.onclick = function () {
+        store.run(run.run_id).then(function (full) { state.run = full; renderRun(full); }).catch(function () {
+          toast("That run is no longer available.", "error");
+        });
+      };
+      container.appendChild(row);
     });
   }
 
+  function openAgent(agent) {
+    var viewer = clear(el("viewer"));
+    var meta = node("div", "viewer-meta");
+    meta.appendChild(node("span", "pill", agent.slug));
+    meta.appendChild(node("span", "pill", agent.division));
+    meta.appendChild(node("span", "pill", agent.color));
+    viewer.appendChild(meta);
+
+    var prose = node("div", "prose");
+    prose.appendChild(node("h2", null, agent.name));
+    prose.appendChild(node("p", null, agent.description));
+    if (agent.vibe) {
+      var quote = node("blockquote");
+      quote.appendChild(node("p", null, agent.vibe));
+      prose.appendChild(quote);
+    }
+    if (agent.deliverables && agent.deliverables.length) {
+      prose.appendChild(node("h4", null, "Deliverables"));
+      var list = node("ul");
+      agent.deliverables.forEach(function (item) { list.appendChild(node("li", null, item)); });
+      prose.appendChild(list);
+    }
+    viewer.appendChild(prose);
+    el("copy-artifact").classList.add("hidden");
+    el("download-artifact").classList.add("hidden");
+  }
+
+  function openArtifact(runId, artifactId) {
+    store.artifact(runId, artifactId).then(function (payload) {
+      var viewer = clear(el("viewer"));
+      var meta = node("div", "viewer-meta");
+      meta.appendChild(node("span", "pill", artifactId));
+      if (payload.meta && payload.meta.agent_name) { meta.appendChild(node("span", "pill", payload.meta.agent_name)); }
+      if (payload.meta && payload.meta.division) { meta.appendChild(node("span", "pill", payload.meta.division)); }
+      if (payload.meta && payload.meta.attempt) { meta.appendChild(node("span", "pill", "attempt " + payload.meta.attempt)); }
+      viewer.appendChild(meta);
+
+      var prose = node("div", "prose");
+      prose.innerHTML = window.AgencyMarkdown.render(payload.content);
+      viewer.appendChild(prose);
+      viewer.scrollTop = 0;
+
+      el("copy-artifact").classList.remove("hidden");
+      el("download-artifact").classList.remove("hidden");
+      el("copy-artifact").dataset.artifact = artifactId;
+      el("copy-artifact").dataset.run = runId;
+      el("download-artifact").dataset.artifact = artifactId;
+      el("download-artifact").dataset.run = runId;
+    }).catch(function (error) {
+      toast(error.message || "The artefact could not be opened.", "error");
+    });
+  }
+
+  function openHandoff(handoff) {
+    var viewer = clear(el("viewer"));
+    var meta = node("div", "viewer-meta");
+    meta.appendChild(node("span", "pill", "phase " + handoff.phase));
+    meta.appendChild(node("span", "pill", handoff.task_reference));
+    meta.appendChild(node("span", "pill", handoff.priority));
+    viewer.appendChild(meta);
+
+    var prose = node("div", "prose");
+    prose.appendChild(node("h2", null, handoff.from_agent + " to " + handoff.to_agent));
+    prose.appendChild(node("p", null, handoff.what_is_needed));
+
+    prose.appendChild(node("h4", null, "Context"));
+    var context = node("ul");
+    context.appendChild(node("li", null, "Project: " + handoff.project));
+    context.appendChild(node("li", null, handoff.current_state));
+    if (handoff.relevant_files && handoff.relevant_files.length) {
+      context.appendChild(node("li", null, "Upstream artefacts: " + handoff.relevant_files.length));
+    }
+    prose.appendChild(context);
+
+    prose.appendChild(node("h4", null, "Acceptance criteria"));
+    var criteria = node("ul");
+    (handoff.acceptance_criteria || []).forEach(function (item) { criteria.appendChild(node("li", null, item)); });
+    prose.appendChild(criteria);
+
+    prose.appendChild(node("h4", null, "Quality expectations"));
+    var quality = node("ul");
+    (handoff.must_pass || []).forEach(function (item) { quality.appendChild(node("li", null, item)); });
+    (handoff.evidence_required || []).forEach(function (item) { quality.appendChild(node("li", null, item)); });
+    prose.appendChild(quality);
+
+    viewer.appendChild(prose);
+    el("copy-artifact").classList.add("hidden");
+    el("download-artifact").classList.add("hidden");
+  }
+
+  /* ---------- actions ---------- */
+
+  function selectRunbook(slug) {
+    state.selected = slug;
+    renderRunbooks();
+    store.runbook(slug).then(function (payload) {
+      el("team-view").classList.remove("hidden");
+      el("team-title").textContent = "Crew for " + payload.title;
+      renderCrew(payload.team);
+      renderPlan(payload.plan);
+    }).catch(function (error) {
+      toast(error.message || "That scenario could not be loaded.", "error");
+    });
+  }
+
+  function runPipeline() {
+    if (!state.selected || state.busy) { return; }
+    state.busy = true;
+    var button = el("run-button");
+    button.disabled = true;
+    var label = button.querySelector(".btn-label");
+    var original = label.textContent;
+    label.textContent = "Running...";
+    el("run-status").className = "badge running";
+
+    var project = el("project-name").value.trim() || "Agency Runtime Demonstration";
+
+    store.start(state.selected, project).then(function (run) {
+      state.run = run;
+      renderRun(run);
+      toast("Pipeline finished: " + run.status, run.status === "completed" ? "success" : "error");
+      return store.runs();
+    }).then(function (runs) {
+      renderHistory(runs);
+    }).catch(function (error) {
+      toast(error.message || "The pipeline could not be completed.", "error");
+    }).then(function () {
+      state.busy = false;
+      button.disabled = false;
+      label.textContent = original;
+    });
+  }
+
+  function refreshRuns() {
+    store.runs().then(renderHistory).catch(function () {
+      renderHistory([]);
+    });
+  }
+
+  function copyArtifact() {
+    var button = el("copy-artifact");
+    if (button.classList.contains("hidden")) { return; }
+    store.artifact(button.dataset.run, button.dataset.artifact).then(function (payload) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(payload.content).then(function () {
+          toast("Artefact copied to the clipboard.", "success");
+        });
+      }
+      toast("Copying is not available in this browser.", "error");
+    }).catch(function () {
+      toast("The artefact could not be copied.", "error");
+    });
+  }
+
+  function downloadArtifact() {
+    var button = el("download-artifact");
+    if (button.classList.contains("hidden")) { return; }
+    store.artifact(button.dataset.run, button.dataset.artifact).then(function (payload) {
+      var blob = new Blob([payload.content], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = payload.id + ".md";
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      URL.revokeObjectURL(url);
+      toast("Download started.", "success");
+    });
+  }
+
+  function showTab(name) {
+    state.tab = name;
+    var tabs = document.querySelectorAll(".tab");
+    for (var index = 0; index < tabs.length; index += 1) {
+      var active = tabs[index].dataset.tab === name;
+      tabs[index].classList.toggle("active", active);
+      tabs[index].setAttribute("aria-selected", active ? "true" : "false");
+    }
+    el("crew-list").classList.toggle("hidden", name !== "crew");
+    el("plan-list").classList.toggle("hidden", name !== "plan");
+  }
+
+  /* ---------- boot ---------- */
+
   function boot() {
-    api("/api/catalog").then(renderStats);
-    api("/api/divisions").then(function (payload) { state.divisions = payload.divisions; renderDivisions(); });
-    api("/api/agents").then(function (payload) { state.agents = payload.agents; renderAgents(); });
-    api("/api/runbooks").then(function (payload) { state.runbooks = payload.runbooks; renderRunbooks(); });
-    el("agent-search").oninput = function (event) { state.query = event.target.value; renderAgents(); };
-    el("run-button").onclick = runPipeline;
-    el("viewer-close").onclick = function () {
-      var viewer = el("viewer");
-      viewer.innerHTML = "";
-      viewer.appendChild(node("p", "empty", "Select an artefact to read it."));
+    skeleton(el("agent-list"), 4);
+    skeleton(el("runbook-list"), 2);
+
+    store.stats().then(function (stats) {
+      renderStats(stats);
+    }).catch(function () {
+      toast("The catalogue could not be loaded.", "error");
+    });
+
+    store.divisions().then(function (divisions) {
+      state.divisions = divisions;
+      renderDivisions();
+    }).catch(function () { });
+
+    loadAgents();
+
+    store.runbooks().then(function (runbooks) {
+      state.runbooks = runbooks;
+      renderRunbooks();
+    }).catch(function () {
+      toast("The scenarios could not be loaded.", "error");
+    });
+
+    refreshRuns();
+
+    var search = el("agent-search");
+    var timer = null;
+    search.oninput = function (event) {
+      state.query = event.target.value;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(loadAgents, 140);
     };
+
+    el("run-button").onclick = runPipeline;
+    el("refresh-runs").onclick = refreshRuns;
+    el("copy-artifact").onclick = copyArtifact;
+    el("download-artifact").onclick = downloadArtifact;
+    el("viewer-close").onclick = function () {
+      var viewer = clear(el("viewer"));
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("strong", null, "Nothing open"));
+      empty.appendChild(node("p", null, "Pick an artefact, a handoff or a specialist to inspect it here."));
+      viewer.appendChild(empty);
+      el("copy-artifact").classList.add("hidden");
+      el("download-artifact").classList.add("hidden");
+    };
+
+    var tabs = document.querySelectorAll(".tab");
+    for (var index = 0; index < tabs.length; index += 1) {
+      tabs[index].onclick = function (event) { showTab(event.target.dataset.tab); };
+    }
+
+    var nav = document.querySelectorAll(".topnav-link");
+    for (var navIndex = 0; navIndex < nav.length; navIndex += 1) {
+      nav[navIndex].onclick = function (event) {
+        var target = el(event.target.dataset.target);
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      };
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "/" && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      } else if (event.key === "Escape") {
+        el("viewer-close").click();
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", boot);
