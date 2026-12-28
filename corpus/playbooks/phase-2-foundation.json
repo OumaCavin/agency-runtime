@@ -1,0 +1,24 @@
+{
+  "phase": 2,
+  "slug": "foundation",
+  "name": "Foundation and Scaffolding",
+  "objective": "Stand up the delivery pipeline, the application skeleton and the data model so that feature work lands on a running system.",
+  "active": ["engineering-devops-automator", "engineering-frontend-developer", "engineering-backend-architect"],
+  "on_demand": ["design-ui-designer", "support-infrastructure-maintainer"],
+  "deliverables": [
+    { "id": "phase-2.pipeline", "agent": "engineering-devops-automator", "title": "Delivery Pipeline" },
+    { "id": "phase-2.skeleton", "agent": "engineering-frontend-developer", "title": "Application Skeleton" },
+    { "id": "phase-2.data-model", "agent": "engineering-backend-architect", "title": "Data Model and Migration Plan" }
+  ],
+  "gate": {
+    "id": "foundation-gate",
+    "name": "Foundation Gate",
+    "keepers": ["testing-evidence-collector"],
+    "criteria": [
+      { "id": "pipeline", "kind": "artifact", "artifact": "phase-2.pipeline", "description": "The delivery pipeline is defined and gated." },
+      { "id": "skeleton", "kind": "artifact", "artifact": "phase-2.skeleton", "description": "The application skeleton runs." },
+      { "id": "data-model", "kind": "artifact", "artifact": "phase-2.data-model", "description": "The data model and migration plan exist." },
+      { "id": "pipeline-scope", "kind": "min-items", "artifact": "phase-2.pipeline", "value": 3, "description": "The pipeline definition lists its full set of stages." }
+    ]
+  }
+}

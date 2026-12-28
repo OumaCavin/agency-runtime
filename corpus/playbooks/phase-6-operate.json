@@ -1,0 +1,23 @@
+{
+  "phase": 6,
+  "slug": "operate",
+  "name": "Operate and Evolve",
+  "objective": "Review the operating signals, plan the next iteration and brief the stakeholders on what the next decision is.",
+  "active": ["support-analytics-reporter", "product-sprint-prioritizer", "support-executive-summary-generator"],
+  "on_demand": ["marketing-growth-hacker"],
+  "deliverables": [
+    { "id": "phase-6.operating-review", "agent": "support-analytics-reporter", "title": "Operating Review" },
+    { "id": "phase-6.iteration-plan", "agent": "product-sprint-prioritizer", "title": "Iteration Plan" },
+    { "id": "phase-6.executive-summary", "agent": "support-executive-summary-generator", "title": "Executive Summary" }
+  ],
+  "gate": {
+    "id": "operate-gate",
+    "name": "Operate Gate",
+    "keepers": ["agents-orchestrator"],
+    "criteria": [
+      { "id": "summary", "kind": "artifact", "artifact": "phase-6.executive-summary", "description": "The stakeholders received a decision document." },
+      { "id": "review", "kind": "artifact", "artifact": "phase-6.operating-review", "description": "The operating signals were reviewed against the baseline." },
+      { "id": "decision", "kind": "contains", "artifact": "phase-6.executive-summary", "value": "**Decision**:", "description": "The summary names a decision rather than a status." }
+    ]
+  }
+}

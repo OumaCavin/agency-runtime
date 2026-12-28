@@ -1,0 +1,25 @@
+{
+  "phase": 0,
+  "slug": "discovery",
+  "name": "Intelligence and Discovery",
+  "objective": "Understand the landscape before committing resources. No build work starts until the need is confirmed.",
+  "active": ["agents-orchestrator", "design-ux-architect", "support-analytics-reporter", "product-sprint-prioritizer"],
+  "on_demand": [],
+  "deliverables": [
+    { "id": "phase-0.pipeline-status", "agent": "agents-orchestrator", "title": "Pipeline Status" },
+    { "id": "phase-0.user-flows", "agent": "design-ux-architect", "title": "User Flow Map" },
+    { "id": "phase-0.data-landscape", "agent": "support-analytics-reporter", "title": "Data Landscape Audit" },
+    { "id": "phase-0.opportunity-framing", "agent": "product-sprint-prioritizer", "title": "Opportunity Framing" }
+  ],
+  "gate": {
+    "id": "discovery-gate",
+    "name": "Discovery Gate",
+    "keepers": ["support-executive-summary-generator"],
+    "criteria": [
+      { "id": "user-flows", "kind": "artifact", "artifact": "phase-0.user-flows", "description": "The user flow map exists and names the primary journey." },
+      { "id": "data-landscape", "kind": "artifact", "artifact": "phase-0.data-landscape", "description": "The available signals are audited before they are relied upon." },
+      { "id": "opportunity-framing", "kind": "artifact", "artifact": "phase-0.opportunity-framing", "description": "The opportunity is framed against a scored backlog." },
+      { "id": "audit-depth", "kind": "min-length", "artifact": "phase-0.data-landscape", "value": 600, "description": "The data audit is substantive rather than a stub." }
+    ]
+  }
+}

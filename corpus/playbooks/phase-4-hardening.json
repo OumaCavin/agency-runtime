@@ -1,0 +1,26 @@
+{
+  "phase": 4,
+  "slug": "hardening",
+  "name": "Quality and Hardening",
+  "objective": "Prove the release on the real journeys, measure the performance budget and let the reality checker decide.",
+  "active": ["testing-evidence-collector", "testing-performance-benchmarker", "testing-reality-checker", "design-brand-guardian"],
+  "on_demand": ["design-ui-designer"],
+  "deliverables": [
+    { "id": "phase-4.regression-verdicts", "agent": "testing-evidence-collector", "title": "Regression Verdicts" },
+    { "id": "phase-4.benchmark-report", "agent": "testing-performance-benchmarker", "title": "Performance Benchmark Report" },
+    { "id": "phase-4.release-verdict", "agent": "testing-reality-checker", "title": "Release Verdict" },
+    { "id": "phase-4.consistency-audit", "agent": "design-brand-guardian", "title": "Brand Consistency Audit" }
+  ],
+  "gate": {
+    "id": "production-gate",
+    "name": "Production Gate",
+    "keepers": ["testing-reality-checker"],
+    "criteria": [
+      { "id": "verdict", "kind": "artifact", "artifact": "phase-4.release-verdict", "description": "The reality checker has issued a release verdict." },
+      { "id": "regression", "kind": "artifact", "artifact": "phase-4.regression-verdicts", "description": "The regression suite has been re-verified." },
+      { "id": "brand", "kind": "artifact", "artifact": "phase-4.consistency-audit", "description": "The surfaces are consistent with the brand definition." },
+      { "id": "ready", "kind": "contains", "artifact": "phase-4.release-verdict", "value": "VERDICT: READY", "description": "The release verdict is positive." },
+      { "id": "no-blocking", "kind": "not-contains", "artifact": "phase-4.release-verdict", "value": "VERDICT: NOT READY", "description": "No blocking condition is carried into production." }
+    ]
+  }
+}

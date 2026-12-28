@@ -1,0 +1,24 @@
+{
+  "phase": 3,
+  "slug": "build",
+  "name": "Build and Iterate",
+  "objective": "Implement the backlog inside a continuous developer and verifier loop, so that every task is proven before the next one starts.",
+  "active": ["engineering-frontend-developer", "engineering-backend-architect", "testing-evidence-collector"],
+  "on_demand": ["product-sprint-prioritizer"],
+  "deliverables": [
+    { "id": "phase-3.feature-implementation", "agent": "engineering-frontend-developer", "title": "Feature Implementation" },
+    { "id": "phase-3.api-implementation", "agent": "engineering-backend-architect", "title": "API Implementation" },
+    { "id": "phase-3.verdicts", "agent": "testing-evidence-collector", "title": "Verification Verdicts" }
+  ],
+  "gate": {
+    "id": "feature-gate",
+    "name": "Feature Gate",
+    "keepers": ["agents-orchestrator"],
+    "criteria": [
+      { "id": "features", "kind": "artifact", "artifact": "phase-3.feature-implementation", "description": "The backlog features are implemented against the contracted interface." },
+      { "id": "api", "kind": "artifact", "artifact": "phase-3.api-implementation", "description": "The contracted endpoints are implemented." },
+      { "id": "verdicts", "kind": "artifact", "artifact": "phase-3.verdicts", "description": "Every completed task carries a verification verdict." },
+      { "id": "verdict-coverage", "kind": "min-items", "artifact": "phase-3.verdicts", "value": 3, "description": "The verdict log covers the task set rather than a single task." }
+    ]
+  }
+}

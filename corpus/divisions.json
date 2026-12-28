@@ -1,0 +1,13 @@
+{
+  "_note": "Division catalog for the agency runtime corpus. Keyed by division directory name. Each entry carries the display label, the icon name and the brand colour used by the CLI and the dashboard. The loader cross-checks this file against the directories that exist under corpus/agents so a division can never be silently missing from the catalogue.",
+  "divisions": {
+    "engineering": { "label": "Engineering", "icon": "Code", "color": "#3B82F6" },
+    "design": { "label": "Design", "icon": "PenTool", "color": "#EC4899" },
+    "product": { "label": "Product", "icon": "Box", "color": "#D946EF" },
+    "project-management": { "label": "Project Management", "icon": "ClipboardList", "color": "#0EA5E9" },
+    "testing": { "label": "Testing", "icon": "FlaskConical", "color": "#F59E0B" },
+    "marketing": { "label": "Marketing", "icon": "Megaphone", "color": "#F97316" },
+    "support": { "label": "Support", "icon": "LifeBuoy", "color": "#84CC16" },
+    "specialized": { "label": "Specialized", "icon": "Sparkles", "color": "#6366F1" }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "phase": 5,
+  "slug": "launch",
+  "name": "Launch and Growth",
+  "objective": "Release the product, open the acquisition channels and watch the first real signals.",
+  "active": ["engineering-devops-automator", "marketing-content-creator", "marketing-social-media-strategist", "marketing-growth-hacker", "support-analytics-reporter"],
+  "on_demand": ["support-infrastructure-maintainer"],
+  "deliverables": [
+    { "id": "phase-5.release", "agent": "engineering-devops-automator", "title": "Release Record" },
+    { "id": "phase-5.content-pieces", "agent": "marketing-content-creator", "title": "Launch Content Pieces" },
+    { "id": "phase-5.campaign-plan", "agent": "marketing-social-media-strategist", "title": "Campaign Plan" },
+    { "id": "phase-5.growth-experiments", "agent": "marketing-growth-hacker", "title": "Growth Experiment Backlog" },
+    { "id": "phase-5.launch-monitoring", "agent": "support-analytics-reporter", "title": "Launch Monitoring Plan" }
+  ],
+  "gate": {
+    "id": "launch-gate",
+    "name": "Launch Gate",
+    "keepers": ["agents-orchestrator", "support-analytics-reporter"],
+    "criteria": [
+      { "id": "release", "kind": "artifact", "artifact": "phase-5.release", "description": "The release is deployed through the pipeline and recorded." },
+      { "id": "monitoring", "kind": "artifact", "artifact": "phase-5.launch-monitoring", "description": "The launch is observed from the first minute." },
+      { "id": "content", "kind": "min-items", "artifact": "phase-5.content-pieces", "value": 3, "description": "The launch has content across more than one surface." }
+    ]
+  }
+}

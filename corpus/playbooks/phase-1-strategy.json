@@ -1,0 +1,28 @@
+{
+  "phase": 1,
+  "slug": "strategy",
+  "name": "Strategy and Architecture",
+  "objective": "Turn the confirmed need into an executable architecture: tasks, contracts, tokens, brand and a scored sprint plan.",
+  "active": ["project-manager-senior", "design-ux-architect", "engineering-backend-architect", "design-brand-guardian", "product-sprint-prioritizer"],
+  "on_demand": ["design-ui-designer"],
+  "deliverables": [
+    { "id": "phase-1.task-list", "agent": "project-manager-senior", "title": "Task List" },
+    { "id": "phase-1.design-tokens", "agent": "design-ux-architect", "title": "Design Tokens" },
+    { "id": "phase-1.api-contract", "agent": "engineering-backend-architect", "title": "API Contract" },
+    { "id": "phase-1.brand-guidelines", "agent": "design-brand-guardian", "title": "Brand Guidelines" },
+    { "id": "phase-1.sprint-plan", "agent": "product-sprint-prioritizer", "title": "Sprint Plan" }
+  ],
+  "gate": {
+    "id": "architecture-gate",
+    "name": "Architecture Gate",
+    "keepers": ["agents-orchestrator", "testing-reality-checker"],
+    "criteria": [
+      { "id": "task-list", "kind": "artifact", "artifact": "phase-1.task-list", "description": "The specification is decomposed into owned, ordered tasks." },
+      { "id": "api-contract", "kind": "artifact", "artifact": "phase-1.api-contract", "description": "The service boundary is contracted before implementation." },
+      { "id": "brand", "kind": "artifact", "artifact": "phase-1.brand-guidelines", "description": "The brand identity is defined before launch surfaces are built." },
+      { "id": "sprint-plan", "kind": "artifact", "artifact": "phase-1.sprint-plan", "description": "The sprint is ordered and scored." },
+      { "id": "task-depth", "kind": "min-length", "artifact": "phase-1.task-list", "value": 800, "description": "The task list carries real decomposition rather than a headline." },
+      { "id": "task-criteria", "kind": "section", "artifact": "phase-1.task-list", "value": "Acceptance Criteria", "description": "Every task states measurable acceptance criteria." }
+    ]
+  }
+}
