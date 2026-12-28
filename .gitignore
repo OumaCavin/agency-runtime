@@ -20,6 +20,10 @@ htmlcov/
 runs/
 *.log
 
+# Generated output
+site/
+docs/screenshots/.runs/
+
 # Editors and operating systems
 .idea/
 .vscode/
