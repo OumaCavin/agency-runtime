@@ -34,6 +34,9 @@ jobs:
       - name: Check the repository for forbidden content
         run: python3 scripts/check-language.py
 
+      - name: Check that the diagrams are in sync with the documents
+        run: python3 scripts/embed-diagrams.py --check
+
   test:
     name: Tests on Python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
