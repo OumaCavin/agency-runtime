@@ -1,0 +1,16 @@
+flowchart TD
+  slug["Runbook slug"] --> scenario["catalog.runbook: scenario and phases"]
+  scenario --> built["team.build_team: crew with activation rules"]
+  built --> phases{"For each phase"}
+  phases -->|yes| playbook["catalog.playbooks: the phase playbook"]
+  playbook --> members["team.members_for_phase: activated members"]
+  members --> envelope["build_handoff: the transfer envelope"]
+  envelope --> request["provider.complete: the artefact"]
+  request --> stored["artifacts: content by artefact id"]
+  stored --> gate["evaluate_gate: the verdict"]
+  gate --> again{"Verdict fails and attempts remain?"}
+  again -->|yes| feedback["Feedback: the failed criteria"]
+  feedback --> request
+  again -->|no| escalate["Escalation written"]
+  phases -->|no| package["write_package"]
+  package --> files["Brief, gate report, trace, run.json, artefacts, handoffs"]

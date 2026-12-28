@@ -1,0 +1,14 @@
+flowchart LR
+  roster["Roster groups"] --> rule{"Activation rule"}
+  rule -->|always| always["Active in every phase"]
+  rule -->|phase from N| later["Active from phase N onward"]
+  rule -->|on-demand| optional["Active only where the playbook marks the specialist optional"]
+
+  playbook["Playbook active and on-demand list"] --> meet["Intersection of three sets"]
+  appointed["Specialists the roster appointed"] --> meet
+  always --> meet
+  later --> meet
+  optional --> meet
+
+  meet --> members["Members for the phase, in roster order"]
+  members --> order["Deterministic order of work"]

@@ -1,0 +1,15 @@
+flowchart TD
+  start["Runbook selected"] --> crew["Crew resolved"]
+  crew --> phase{"Next phase of the runbook"}
+  phase -->|yes| produce["Every activated specialist produces its artefact"]
+  phase -->|no| write["Run package written"]
+  produce --> gate["Quality gate evaluated against the artefacts"]
+  gate --> verdict{"Gate verdict"}
+  verdict -->|pass| record["Phase recorded as passed"]
+  record --> phase
+  verdict -->|fail| attempts{"Attempts left in the retry budget"}
+  attempts -->|yes| feedback["Failure report attached to the request"]
+  feedback --> produce
+  attempts -->|no| escalate["Escalation raised to the owner"]
+  escalate --> owner["Owner decides: fix, descope, or accept with risk"]
+  owner --> stop["Run stops"]

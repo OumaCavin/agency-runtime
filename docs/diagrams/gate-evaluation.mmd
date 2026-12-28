@@ -1,0 +1,27 @@
+flowchart TD
+  criterion["One gate criterion evaluated"] --> kind{"Criterion kind"}
+  kind -->|artifact| a1["Artefact declared by the phase"]
+  kind -->|min-length| l1["Artefact length against the minimum"]
+  kind -->|min-items| i1["Deliverables section against the minimum"]
+  kind -->|section| s1["Required heading present"]
+  kind -->|contains| c1["Required string present"]
+  kind -->|not-contains| n1["Forbidden string absent"]
+  kind -->|count| t1["Artefacts produced against the minimum"]
+
+  a1 --> producer{"Producer activated in this phase?"}
+  producer -->|no| skip["Outcome: skip"]
+  producer -->|yes| pass["Outcome: pass"]
+  l1 --> pass
+  i1 --> pass
+  s1 --> pass
+  c1 --> pass
+  n1 --> pass
+  t1 --> pass
+
+  a1 -.-> fail["Outcome: fail"]
+  l1 -.-> fail
+  i1 -.-> fail
+  s1 -.-> fail
+  c1 -.-> fail
+  n1 -.-> fail
+  t1 -.-> fail

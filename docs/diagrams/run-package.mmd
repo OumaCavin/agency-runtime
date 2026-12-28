@@ -1,0 +1,8 @@
+flowchart TD
+  pkg["Run package"] --> brief["project-brief.md<br/>the executive brief"]
+  pkg --> gates["quality-gates.md<br/>every gate, criterion and verdict"]
+  pkg --> trace["trace.md<br/>the chronological execution trace"]
+  pkg --> state["run.json<br/>the machine readable run state"]
+  pkg --> manifest["manifest.md<br/>the index of the package"]
+  pkg --> artefacts["artifacts/<br/>one file per artefact, named by id"]
+  pkg --> handoffs["handoffs/<br/>one document per specialist boundary"]

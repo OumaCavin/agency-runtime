@@ -1,0 +1,19 @@
+flowchart TB
+  repo["GitHub repository<br/>OumaCavin/agency-runtime"]
+
+  repo --> ciwf["CI workflow"]
+  repo --> pageswf["Pages workflow"]
+  repo --> shotswf["Screenshots workflow"]
+
+  ciwf --> checks["Corpus validation, repository check,<br/>79 tests on Python 3.9 to 3.12,<br/>commit message and author check"]
+  pageswf --> build["scripts/build-demo-site.py"]
+  build --> site["site/<br/>the static demo"]
+  site --> pages["GitHub Pages<br/>oumacavin.github.io/agency-runtime"]
+  site --> hosted["Hosted preview<br/>f3mpf20ft1sm8.space.mcode.io"]
+
+  shotswf --> capture["scripts/capture-screenshots.py"]
+  capture --> gallery["docs/screenshots/"]
+
+  repo --> streamlit["Streamlit Community Cloud<br/>main file streamlit_app.py"]
+  repo --> render["Render blueprint<br/>render.yaml"]
+  render --> service["Live API and dashboard<br/>agency serve"]

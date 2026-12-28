@@ -1,0 +1,13 @@
+flowchart TB
+  browser["Browser"] --> page["static/index.html"]
+  page --> css["static/styles.css"]
+  page --> appjs["static/app.js"]
+  appjs --> store["Store abstraction"]
+  store -->|live mode| api["/api/ endpoints on the local server"]
+  store -->|static mode| baked["data/site.json"]
+  appjs --> markdown["static/markdown.js"]
+  markdown --> panels["Roster, scenarios, runs, inspector"]
+  api --> panels
+  baked --> panels
+  panels --> chrome["Toasts, skeletons, keyboard shortcuts,<br/>responsive grid"]
+  favicon["static/favicon.svg"] --> page

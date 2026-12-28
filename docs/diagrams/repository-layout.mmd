@@ -1,0 +1,22 @@
+flowchart TD
+  root["agency-runtime"] --> corpus["corpus/"]
+  corpus --> agents["agents/division/slug.md"]
+  corpus --> divisions["divisions.json"]
+  corpus --> playbooks["playbooks/phase-n.json"]
+  corpus --> runbooks["runbooks.json"]
+
+  root --> src["src/agency_runtime/"]
+  src --> catalog["catalog/"]
+  src --> team["team/"]
+  src --> orchestrator["orchestrator/"]
+  src --> deliverables["deliverables/"]
+  src --> server["server/"]
+  src --> cli["cli.py"]
+
+  root --> streamlitapp["streamlit_app.py"]
+  root --> renderfile["render.yaml"]
+  root --> scripts["scripts/"]
+  root --> tests["tests/"]
+  root --> examples["examples/"]
+  root --> docs["docs/"]
+  docs --> diagrams["docs/diagrams/"]

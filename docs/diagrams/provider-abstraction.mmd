@@ -1,0 +1,17 @@
+flowchart TB
+  request["AgentRequest<br/>definition, task, phase context,<br/>upstream inputs, criteria, feedback"] --> protocol["Provider protocol<br/>complete returns an AgentResponse"]
+  protocol --> deterministic["Deterministic provider"]
+  protocol --> http["HTTP provider"]
+
+  deterministic --> d1["No network needed"]
+  deterministic --> d2["Fixed sections: context, objective,<br/>approach, deliverables, criteria,<br/>risks, decision, evidence, status"]
+  deterministic --> d3["Remediation section on a retry"]
+
+  http --> h1["OpenAI compatible chat completion"]
+  http --> h2["The definition becomes the system prompt"]
+
+  d1 --> response["AgentResponse<br/>content, provider, model"]
+  d2 --> response
+  d3 --> response
+  h1 --> response
+  h2 --> response

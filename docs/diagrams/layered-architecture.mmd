@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph interface["Interface layer"]
+    cmd["cli.py"]
+    api["server/app.py"]
+    static["server/static"]
+    stapp["streamlit_app.py"]
+  end
+
+  subgraph deliverables["Deliverables layer"]
+    writer["deliverables/pipeline.py"]
+    render["deliverables/renderers.py"]
+  end
+
+  subgraph orchestration["Orchestration layer"]
+    engine["orchestrator/engine.py"]
+    handoff["orchestrator/handoff.py"]
+    providers["orchestrator/providers.py"]
+  end
+
+  subgraph team["Team layer"]
+    builder["team/builder.py"]
+  end
+
+  subgraph catalogue["Catalogue layer"]
+    loader["catalog/loader.py"]
+    models["catalog/models.py"]
+    frontmatter["catalog/frontmatter.py"]
+  end
+
+  corpus["corpus/ on disk"]
+
+  interface --> deliverables
+  interface --> orchestration
+  deliverables --> orchestration
+  orchestration --> team
+  orchestration --> catalogue
+  team --> catalogue
+  catalogue --> corpus

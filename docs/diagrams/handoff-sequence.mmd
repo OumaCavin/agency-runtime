@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  participant O as Agents Orchestrator
+  participant T as Team builder
+  participant P as Provider
+  participant S as Specialist
+  participant G as Quality gate
+  participant D as Deliverables writer
+
+  O->>T: resolve the crew for the phase
+  T-->>O: activated members in roster order
+  loop for each activated specialist
+    O->>S: handoff envelope with context and acceptance criteria
+    O->>P: artefact request with the upstream inputs
+    P-->>O: artefact content
+    O->>O: store the artefact and its metadata
+  end
+  O->>G: evaluate the phase gate against the artefacts
+  G-->>O: verdict with every criterion outcome
+  alt gate passes
+    O->>D: phase recorded as passed
+  else gate fails and attempts remain
+    O->>P: repeat with the failure report attached
+  else retry budget exhausted
+    O->>D: escalation written into the package
+  end
+  O->>D: write the run package

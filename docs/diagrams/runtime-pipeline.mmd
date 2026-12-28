@@ -1,0 +1,5 @@
+flowchart TD
+  corpus["corpus/<br/>the agents, the divisions, the phases, the runbooks"] --> catalogue["Catalogue<br/>parses and validates the roster"]
+  catalogue --> builder["Team builder<br/>resolves the roster into an activated crew"]
+  builder --> engine["Phase engine<br/>runs the phases, holds the gates,<br/>escalates on failure"]
+  engine --> deliverables["Deliverables<br/>writes the brief, the gate report,<br/>the trace, the artefacts"]

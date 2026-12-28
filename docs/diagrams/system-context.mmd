@@ -1,0 +1,19 @@
+flowchart LR
+  operator["Operator"] --> dashboard["Dashboard<br/>HTML, CSS, JavaScript"]
+  operator --> cli["Command line<br/>agency"]
+  operator --> streamlit["Streamlit front end<br/>streamlit_app.py"]
+
+  dashboard --> api["JSON API<br/>server/app.py"]
+  api --> engine["Runtime engine<br/>orchestrator"]
+  cli --> engine
+  streamlit --> engine
+
+  engine --> corpus["Corpus<br/>agents, divisions, playbooks, runbooks"]
+  engine --> provider["Provider<br/>deterministic or HTTP"]
+  provider --> model["OpenAI compatible<br/>chat completion endpoint"]
+  engine --> pkg["Run package<br/>brief, gate report, trace, artefacts, handoffs"]
+
+  classDef store fill:#1f2937,stroke:#60a5fa,color:#e5e7eb
+  classDef engineBox fill:#312e81,stroke:#818cf8,color:#e5e7eb
+  class corpus,pkg store
+  class engine,provider engineBox
