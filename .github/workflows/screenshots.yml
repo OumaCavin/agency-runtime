@@ -1,0 +1,46 @@
+name: Screenshots
+
+# Refresh the dashboard screenshots on a schedule and on demand.
+#
+# The capture script fails when the application logs a console error, so the
+# images in the repository always show a working build.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    name: Capture the dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the package and the browser
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e . playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Capture the screenshots
+        run: python3 scripts/capture-screenshots.py
+
+      - name: Commit the refreshed screenshots
+        run: |
+          git config user.name "OumaCavin"
+          git config user.email "cavin.otieno012@gmail.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "The screenshots are unchanged."
+          else
+            git commit -m "docs(screenshots): refresh the dashboard capture"
+            git push
+          fi
