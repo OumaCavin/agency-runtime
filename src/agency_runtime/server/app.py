@@ -9,6 +9,7 @@ dependencies.
 from __future__ import annotations
 
 import json
+import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -273,14 +274,36 @@ def make_handler(catalog: Catalog, settings: Settings, store: RunStore):
     return AgencyHandler
 
 
-def serve(catalog: Catalog, host: str = "127.0.0.1", port: int = 8765, settings: Optional[Settings] = None) -> None:
+def resolve_binding(host: Optional[str], port: Optional[int]) -> tuple:
+    """Resolve the interface and port to bind.
+
+    Managed platforms hand the port over in the PORT environment variable
+    and expect the service to listen on every interface, so the environment
+    wins over the command line default when it is present.
+    """
+
+    env_host = os.environ.get("AGENCY_HOST") or os.environ.get("HOST")
+    env_port = os.environ.get("AGENCY_PORT") or os.environ.get("PORT")
+    resolved_host = host or env_host or "127.0.0.1"
+    if port is not None:
+        resolved_port = int(port)
+    elif env_port:
+        resolved_port = int(env_port)
+    else:
+        resolved_port = 8765
+    return resolved_host, resolved_port
+
+
+def serve(catalog: Catalog, host: Optional[str] = None, port: Optional[int] = None, settings: Optional[Settings] = None) -> None:
     """Start the API and the dashboard and serve until interrupted."""
 
     settings = settings or Settings.from_env()
     store = RunStore()
     handler = make_handler(catalog, settings, store)
-    httpd = ThreadingHTTPServer((host, port), handler)
-    print(f"Agency Runtime is serving on http://{host}:{port}")
+    bound_host, bound_port = resolve_binding(host, port)
+    httpd = ThreadingHTTPServer((bound_host, bound_port), handler)
+    shown = "127.0.0.1" if bound_host in ("0.0.0.0", "::") else bound_host
+    print(f"Agency Runtime is serving on http://{shown}:{bound_port}")
     print(f"  catalogue : {catalog.stats()['agents']} specialists, {catalog.stats()['divisions']} divisions")
     print("  stop with Ctrl+C")
     try:
