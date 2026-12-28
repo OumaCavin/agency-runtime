@@ -1,0 +1,3022 @@
+{
+  "run_id": "agency-runtime-demonstration-startup-mvp-20261228T195906Z-6708e0",
+  "project": "Agency Runtime Demonstration",
+  "runbook": "startup-mvp",
+  "mode": "NEXUS-Sprint",
+  "provider": "deterministic",
+  "model": "offline",
+  "status": "completed",
+  "started_at": "2026-12-28T19:59:06Z",
+  "finished_at": "2026-12-28T19:59:06Z",
+  "phases": [
+    {
+      "phase": 0,
+      "slug": "discovery",
+      "name": "Intelligence and Discovery",
+      "objective": "Understand the landscape before committing resources. No build work starts until the need is confirmed.",
+      "members": [
+        "agents-orchestrator",
+        "product-sprint-prioritizer",
+        "design-ux-architect",
+        "support-analytics-reporter"
+      ],
+      "skipped": [],
+      "artifacts": [
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing"
+      ],
+      "gates": [
+        {
+          "gate_id": "discovery-gate",
+          "name": "Discovery Gate",
+          "phase": 0,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "support-executive-summary-generator"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "user-flows",
+              "kind": "artifact",
+              "artifact": "phase-0.user-flows",
+              "description": "The user flow map exists and names the primary journey.",
+              "status": "pass",
+              "detail": "phase-0.user-flows was produced"
+            },
+            {
+              "criterion_id": "data-landscape",
+              "kind": "artifact",
+              "artifact": "phase-0.data-landscape",
+              "description": "The available signals are audited before they are relied upon.",
+              "status": "pass",
+              "detail": "phase-0.data-landscape was produced"
+            },
+            {
+              "criterion_id": "opportunity-framing",
+              "kind": "artifact",
+              "artifact": "phase-0.opportunity-framing",
+              "description": "The opportunity is framed against a scored backlog.",
+              "status": "pass",
+              "detail": "phase-0.opportunity-framing was produced"
+            },
+            {
+              "criterion_id": "audit-depth",
+              "kind": "min-length",
+              "artifact": "phase-0.data-landscape",
+              "description": "The data audit is substantive rather than a stub.",
+              "status": "pass",
+              "detail": "2358 characters, 600 required"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 1,
+      "slug": "strategy",
+      "name": "Strategy and Architecture",
+      "objective": "Turn the confirmed need into an executable architecture: tasks, contracts, tokens, brand and a scored sprint plan.",
+      "members": [
+        "project-manager-senior",
+        "product-sprint-prioritizer",
+        "design-ux-architect",
+        "design-brand-guardian",
+        "engineering-backend-architect",
+        "design-ui-designer"
+      ],
+      "skipped": [
+        "design-ui-designer"
+      ],
+      "artifacts": [
+        "phase-1.task-list",
+        "phase-1.design-tokens",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.sprint-plan"
+      ],
+      "gates": [
+        {
+          "gate_id": "architecture-gate",
+          "name": "Architecture Gate",
+          "phase": 1,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "agents-orchestrator",
+            "testing-reality-checker"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "task-list",
+              "kind": "artifact",
+              "artifact": "phase-1.task-list",
+              "description": "The specification is decomposed into owned, ordered tasks.",
+              "status": "pass",
+              "detail": "phase-1.task-list was produced"
+            },
+            {
+              "criterion_id": "api-contract",
+              "kind": "artifact",
+              "artifact": "phase-1.api-contract",
+              "description": "The service boundary is contracted before implementation.",
+              "status": "pass",
+              "detail": "phase-1.api-contract was produced"
+            },
+            {
+              "criterion_id": "brand",
+              "kind": "artifact",
+              "artifact": "phase-1.brand-guidelines",
+              "description": "The brand identity is defined before launch surfaces are built.",
+              "status": "pass",
+              "detail": "phase-1.brand-guidelines was produced"
+            },
+            {
+              "criterion_id": "sprint-plan",
+              "kind": "artifact",
+              "artifact": "phase-1.sprint-plan",
+              "description": "The sprint is ordered and scored.",
+              "status": "pass",
+              "detail": "phase-1.sprint-plan was produced"
+            },
+            {
+              "criterion_id": "task-depth",
+              "kind": "min-length",
+              "artifact": "phase-1.task-list",
+              "description": "The task list carries real decomposition rather than a headline.",
+              "status": "pass",
+              "detail": "2713 characters, 800 required"
+            },
+            {
+              "criterion_id": "task-criteria",
+              "kind": "section",
+              "artifact": "phase-1.task-list",
+              "description": "Every task states measurable acceptance criteria.",
+              "status": "pass",
+              "detail": "section 'Acceptance Criteria' is present"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 2,
+      "slug": "foundation",
+      "name": "Foundation and Scaffolding",
+      "objective": "Stand up the delivery pipeline, the application skeleton and the data model so that feature work lands on a running system.",
+      "members": [
+        "engineering-frontend-developer",
+        "engineering-backend-architect",
+        "engineering-devops-automator",
+        "design-ui-designer",
+        "support-infrastructure-maintainer"
+      ],
+      "skipped": [
+        "design-ui-designer",
+        "support-infrastructure-maintainer"
+      ],
+      "artifacts": [
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-2.data-model"
+      ],
+      "gates": [
+        {
+          "gate_id": "foundation-gate",
+          "name": "Foundation Gate",
+          "phase": 2,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "testing-evidence-collector"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "pipeline",
+              "kind": "artifact",
+              "artifact": "phase-2.pipeline",
+              "description": "The delivery pipeline is defined and gated.",
+              "status": "pass",
+              "detail": "phase-2.pipeline was produced"
+            },
+            {
+              "criterion_id": "skeleton",
+              "kind": "artifact",
+              "artifact": "phase-2.skeleton",
+              "description": "The application skeleton runs.",
+              "status": "pass",
+              "detail": "phase-2.skeleton was produced"
+            },
+            {
+              "criterion_id": "data-model",
+              "kind": "artifact",
+              "artifact": "phase-2.data-model",
+              "description": "The data model and migration plan exist.",
+              "status": "pass",
+              "detail": "phase-2.data-model was produced"
+            },
+            {
+              "criterion_id": "pipeline-scope",
+              "kind": "min-items",
+              "artifact": "phase-2.pipeline",
+              "description": "The pipeline definition lists its full set of stages.",
+              "status": "pass",
+              "detail": "4 deliverable item(s), 3 required"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 3,
+      "slug": "build",
+      "name": "Build and Iterate",
+      "objective": "Implement the backlog inside a continuous developer and verifier loop, so that every task is proven before the next one starts.",
+      "members": [
+        "product-sprint-prioritizer",
+        "engineering-frontend-developer",
+        "engineering-backend-architect",
+        "testing-evidence-collector"
+      ],
+      "skipped": [
+        "product-sprint-prioritizer"
+      ],
+      "artifacts": [
+        "phase-3.feature-implementation",
+        "phase-3.api-implementation",
+        "phase-3.verdicts"
+      ],
+      "gates": [
+        {
+          "gate_id": "feature-gate",
+          "name": "Feature Gate",
+          "phase": 3,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "agents-orchestrator"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "features",
+              "kind": "artifact",
+              "artifact": "phase-3.feature-implementation",
+              "description": "The backlog features are implemented against the contracted interface.",
+              "status": "pass",
+              "detail": "phase-3.feature-implementation was produced"
+            },
+            {
+              "criterion_id": "api",
+              "kind": "artifact",
+              "artifact": "phase-3.api-implementation",
+              "description": "The contracted endpoints are implemented.",
+              "status": "pass",
+              "detail": "phase-3.api-implementation was produced"
+            },
+            {
+              "criterion_id": "verdicts",
+              "kind": "artifact",
+              "artifact": "phase-3.verdicts",
+              "description": "Every completed task carries a verification verdict.",
+              "status": "pass",
+              "detail": "phase-3.verdicts was produced"
+            },
+            {
+              "criterion_id": "verdict-coverage",
+              "kind": "min-items",
+              "artifact": "phase-3.verdicts",
+              "description": "The verdict log covers the task set rather than a single task.",
+              "status": "pass",
+              "detail": "3 deliverable item(s), 3 required"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 4,
+      "slug": "hardening",
+      "name": "Quality and Hardening",
+      "objective": "Prove the release on the real journeys, measure the performance budget and let the reality checker decide.",
+      "members": [
+        "design-brand-guardian",
+        "testing-evidence-collector",
+        "testing-reality-checker",
+        "testing-performance-benchmarker",
+        "design-ui-designer"
+      ],
+      "skipped": [
+        "design-ui-designer"
+      ],
+      "artifacts": [
+        "phase-4.regression-verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.release-verdict",
+        "phase-4.consistency-audit"
+      ],
+      "gates": [
+        {
+          "gate_id": "production-gate",
+          "name": "Production Gate",
+          "phase": 4,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "testing-reality-checker"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "verdict",
+              "kind": "artifact",
+              "artifact": "phase-4.release-verdict",
+              "description": "The reality checker has issued a release verdict.",
+              "status": "pass",
+              "detail": "phase-4.release-verdict was produced"
+            },
+            {
+              "criterion_id": "regression",
+              "kind": "artifact",
+              "artifact": "phase-4.regression-verdicts",
+              "description": "The regression suite has been re-verified.",
+              "status": "pass",
+              "detail": "phase-4.regression-verdicts was produced"
+            },
+            {
+              "criterion_id": "brand",
+              "kind": "artifact",
+              "artifact": "phase-4.consistency-audit",
+              "description": "The surfaces are consistent with the brand definition.",
+              "status": "pass",
+              "detail": "phase-4.consistency-audit was produced"
+            },
+            {
+              "criterion_id": "ready",
+              "kind": "contains",
+              "artifact": "phase-4.release-verdict",
+              "description": "The release verdict is positive.",
+              "status": "pass",
+              "detail": "contains 'VERDICT: READY'"
+            },
+            {
+              "criterion_id": "no-blocking",
+              "kind": "not-contains",
+              "artifact": "phase-4.release-verdict",
+              "description": "No blocking condition is carried into production.",
+              "status": "pass",
+              "detail": "does not contain 'VERDICT: NOT READY'"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 5,
+      "slug": "launch",
+      "name": "Launch and Growth",
+      "objective": "Release the product, open the acquisition channels and watch the first real signals.",
+      "members": [
+        "engineering-devops-automator",
+        "support-analytics-reporter",
+        "marketing-growth-hacker",
+        "marketing-content-creator",
+        "marketing-social-media-strategist",
+        "support-infrastructure-maintainer"
+      ],
+      "skipped": [
+        "support-infrastructure-maintainer"
+      ],
+      "artifacts": [
+        "phase-5.release",
+        "phase-5.content-pieces",
+        "phase-5.campaign-plan",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring"
+      ],
+      "gates": [
+        {
+          "gate_id": "launch-gate",
+          "name": "Launch Gate",
+          "phase": 5,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "agents-orchestrator",
+            "support-analytics-reporter"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "release",
+              "kind": "artifact",
+              "artifact": "phase-5.release",
+              "description": "The release is deployed through the pipeline and recorded.",
+              "status": "pass",
+              "detail": "phase-5.release was produced"
+            },
+            {
+              "criterion_id": "monitoring",
+              "kind": "artifact",
+              "artifact": "phase-5.launch-monitoring",
+              "description": "The launch is observed from the first minute.",
+              "status": "pass",
+              "detail": "phase-5.launch-monitoring was produced"
+            },
+            {
+              "criterion_id": "content",
+              "kind": "min-items",
+              "artifact": "phase-5.content-pieces",
+              "description": "The launch has content across more than one surface.",
+              "status": "pass",
+              "detail": "3 deliverable item(s), 3 required"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    },
+    {
+      "phase": 6,
+      "slug": "operate",
+      "name": "Operate and Evolve",
+      "objective": "Review the operating signals, plan the next iteration and brief the stakeholders on what the next decision is.",
+      "members": [
+        "product-sprint-prioritizer",
+        "support-analytics-reporter",
+        "support-executive-summary-generator",
+        "marketing-growth-hacker"
+      ],
+      "skipped": [
+        "marketing-growth-hacker"
+      ],
+      "artifacts": [
+        "phase-6.operating-review",
+        "phase-6.iteration-plan",
+        "phase-6.executive-summary"
+      ],
+      "gates": [
+        {
+          "gate_id": "operate-gate",
+          "name": "Operate Gate",
+          "phase": 6,
+          "attempt": 1,
+          "status": "pass",
+          "keepers": [
+            "agents-orchestrator"
+          ],
+          "evaluated_at": "2026-12-28T19:59:06Z",
+          "criteria": [
+            {
+              "criterion_id": "summary",
+              "kind": "artifact",
+              "artifact": "phase-6.executive-summary",
+              "description": "The stakeholders received a decision document.",
+              "status": "pass",
+              "detail": "phase-6.executive-summary was produced"
+            },
+            {
+              "criterion_id": "review",
+              "kind": "artifact",
+              "artifact": "phase-6.operating-review",
+              "description": "The operating signals were reviewed against the baseline.",
+              "status": "pass",
+              "detail": "phase-6.operating-review was produced"
+            },
+            {
+              "criterion_id": "decision",
+              "kind": "contains",
+              "artifact": "phase-6.executive-summary",
+              "description": "The summary names a decision rather than a status.",
+              "status": "pass",
+              "detail": "contains '**Decision**:'"
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "started_at": "2026-12-28T19:59:06Z",
+      "finished_at": "2026-12-28T19:59:06Z"
+    }
+  ],
+  "artifacts": [
+    "phase-0.data-landscape",
+    "phase-0.opportunity-framing",
+    "phase-0.pipeline-status",
+    "phase-0.user-flows",
+    "phase-1.api-contract",
+    "phase-1.brand-guidelines",
+    "phase-1.design-tokens",
+    "phase-1.sprint-plan",
+    "phase-1.task-list",
+    "phase-2.data-model",
+    "phase-2.pipeline",
+    "phase-2.skeleton",
+    "phase-3.api-implementation",
+    "phase-3.feature-implementation",
+    "phase-3.verdicts",
+    "phase-4.benchmark-report",
+    "phase-4.consistency-audit",
+    "phase-4.regression-verdicts",
+    "phase-4.release-verdict",
+    "phase-5.campaign-plan",
+    "phase-5.content-pieces",
+    "phase-5.growth-experiments",
+    "phase-5.launch-monitoring",
+    "phase-5.release",
+    "phase-6.executive-summary",
+    "phase-6.iteration-plan",
+    "phase-6.operating-review"
+  ],
+  "artifact_meta": {
+    "phase-0.pipeline-status": {
+      "agent": "agents-orchestrator",
+      "agent_name": "Agents Orchestrator",
+      "division": "specialized",
+      "phase": 0,
+      "title": "Pipeline Status",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2573
+    },
+    "phase-0.opportunity-framing": {
+      "agent": "product-sprint-prioritizer",
+      "agent_name": "Sprint Prioritizer",
+      "division": "product",
+      "phase": 0,
+      "title": "Opportunity Framing",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2272
+    },
+    "phase-0.user-flows": {
+      "agent": "design-ux-architect",
+      "agent_name": "UX Architect",
+      "division": "design",
+      "phase": 0,
+      "title": "User Flow Map",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2609
+    },
+    "phase-0.data-landscape": {
+      "agent": "support-analytics-reporter",
+      "agent_name": "Analytics Reporter",
+      "division": "support",
+      "phase": 0,
+      "title": "Data Landscape Audit",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2359
+    },
+    "phase-1.task-list": {
+      "agent": "project-manager-senior",
+      "agent_name": "Senior Project Manager",
+      "division": "project-management",
+      "phase": 1,
+      "title": "Task List",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2714
+    },
+    "phase-1.sprint-plan": {
+      "agent": "product-sprint-prioritizer",
+      "agent_name": "Sprint Prioritizer",
+      "division": "product",
+      "phase": 1,
+      "title": "Sprint Plan",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2575
+    },
+    "phase-1.design-tokens": {
+      "agent": "design-ux-architect",
+      "agent_name": "UX Architect",
+      "division": "design",
+      "phase": 1,
+      "title": "Design Tokens",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2947
+    },
+    "phase-1.brand-guidelines": {
+      "agent": "design-brand-guardian",
+      "agent_name": "Brand Guardian",
+      "division": "design",
+      "phase": 1,
+      "title": "Brand Guidelines",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2677
+    },
+    "phase-1.api-contract": {
+      "agent": "engineering-backend-architect",
+      "agent_name": "Backend Architect",
+      "division": "engineering",
+      "phase": 1,
+      "title": "API Contract",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 2775
+    },
+    "phase-2.skeleton": {
+      "agent": "engineering-frontend-developer",
+      "agent_name": "Frontend Developer",
+      "division": "engineering",
+      "phase": 2,
+      "title": "Application Skeleton",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3115
+    },
+    "phase-2.data-model": {
+      "agent": "engineering-backend-architect",
+      "agent_name": "Backend Architect",
+      "division": "engineering",
+      "phase": 2,
+      "title": "Data Model and Migration Plan",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3096
+    },
+    "phase-2.pipeline": {
+      "agent": "engineering-devops-automator",
+      "agent_name": "DevOps Automator",
+      "division": "engineering",
+      "phase": 2,
+      "title": "Delivery Pipeline",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3007
+    },
+    "phase-3.feature-implementation": {
+      "agent": "engineering-frontend-developer",
+      "agent_name": "Frontend Developer",
+      "division": "engineering",
+      "phase": 3,
+      "title": "Feature Implementation",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3268
+    },
+    "phase-3.api-implementation": {
+      "agent": "engineering-backend-architect",
+      "agent_name": "Backend Architect",
+      "division": "engineering",
+      "phase": 3,
+      "title": "API Implementation",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3204
+    },
+    "phase-3.verdicts": {
+      "agent": "testing-evidence-collector",
+      "agent_name": "Evidence Collector",
+      "division": "testing",
+      "phase": 3,
+      "title": "Verification Verdicts",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3035
+    },
+    "phase-4.consistency-audit": {
+      "agent": "design-brand-guardian",
+      "agent_name": "Brand Guardian",
+      "division": "design",
+      "phase": 4,
+      "title": "Brand Consistency Audit",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3267
+    },
+    "phase-4.regression-verdicts": {
+      "agent": "testing-evidence-collector",
+      "agent_name": "Evidence Collector",
+      "division": "testing",
+      "phase": 4,
+      "title": "Regression Verdicts",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3203
+    },
+    "phase-4.release-verdict": {
+      "agent": "testing-reality-checker",
+      "agent_name": "Reality Checker",
+      "division": "testing",
+      "phase": 4,
+      "title": "Release Verdict",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3247
+    },
+    "phase-4.benchmark-report": {
+      "agent": "testing-performance-benchmarker",
+      "agent_name": "Performance Benchmarker",
+      "division": "testing",
+      "phase": 4,
+      "title": "Performance Benchmark Report",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3213
+    },
+    "phase-5.release": {
+      "agent": "engineering-devops-automator",
+      "agent_name": "DevOps Automator",
+      "division": "engineering",
+      "phase": 5,
+      "title": "Release Record",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3513
+    },
+    "phase-5.launch-monitoring": {
+      "agent": "support-analytics-reporter",
+      "agent_name": "Analytics Reporter",
+      "division": "support",
+      "phase": 5,
+      "title": "Launch Monitoring Plan",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3491
+    },
+    "phase-5.growth-experiments": {
+      "agent": "marketing-growth-hacker",
+      "agent_name": "Growth Hacker",
+      "division": "marketing",
+      "phase": 5,
+      "title": "Growth Experiment Backlog",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3436
+    },
+    "phase-5.content-pieces": {
+      "agent": "marketing-content-creator",
+      "agent_name": "Content Creator",
+      "division": "marketing",
+      "phase": 5,
+      "title": "Launch Content Pieces",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3363
+    },
+    "phase-5.campaign-plan": {
+      "agent": "marketing-social-media-strategist",
+      "agent_name": "Social Media Strategist",
+      "division": "marketing",
+      "phase": 5,
+      "title": "Campaign Plan",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3303
+    },
+    "phase-6.iteration-plan": {
+      "agent": "product-sprint-prioritizer",
+      "agent_name": "Sprint Prioritizer",
+      "division": "product",
+      "phase": 6,
+      "title": "Iteration Plan",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3680
+    },
+    "phase-6.operating-review": {
+      "agent": "support-analytics-reporter",
+      "agent_name": "Analytics Reporter",
+      "division": "support",
+      "phase": 6,
+      "title": "Operating Review",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3777
+    },
+    "phase-6.executive-summary": {
+      "agent": "support-executive-summary-generator",
+      "agent_name": "Executive Summary Generator",
+      "division": "support",
+      "phase": 6,
+      "title": "Executive Summary",
+      "attempt": 1,
+      "provider": "deterministic",
+      "model": "offline",
+      "characters": 3635
+    }
+  },
+  "handoffs": [
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Agents Orchestrator",
+      "phase": 0,
+      "phase_name": "Intelligence and Discovery",
+      "task_reference": "phase-0.pipeline-status",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "0 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [],
+      "dependencies": [],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Pipeline Status for phase 0 of the Intelligence and Discovery phase.",
+      "acceptance_criteria": [
+        "Pipeline Status answers the phase objective without inventing scope.",
+        "**Pipeline integrity** - A phase that has not passed its gate does not start",
+        "**Context continuity** - If a specialist would need to ask a question you already answered, the handoff is defective"
+      ],
+      "references": [],
+      "must_pass": [
+        "**Pipeline integrity** - A phase that has not passed its gate does not start",
+        "**Context continuity** - If a specialist would need to ask a question you already answered, the handoff is defective"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Discovery Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "agents-orchestrator"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Sprint Prioritizer",
+      "phase": 0,
+      "phase_name": "Intelligence and Discovery",
+      "task_reference": "phase-0.opportunity-framing",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "0 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [],
+      "dependencies": [],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Opportunity Framing for phase 0 of the Intelligence and Discovery phase.",
+      "acceptance_criteria": [
+        "Opportunity Framing answers the phase objective without inventing scope.",
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "references": [],
+      "must_pass": [
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Discovery Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "product-sprint-prioritizer"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "UX Architect",
+      "phase": 0,
+      "phase_name": "Intelligence and Discovery",
+      "task_reference": "phase-0.user-flows",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "0 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [],
+      "dependencies": [],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce User Flow Map for phase 0 of the Intelligence and Discovery phase.",
+      "acceptance_criteria": [
+        "User Flow Map answers the phase objective without inventing scope.",
+        "**No orphan values** - A colour, size or spacing that is not a token does not ship",
+        "**Every component has states** - Default, hover, focus, active, disabled, loading, error"
+      ],
+      "references": [],
+      "must_pass": [
+        "**No orphan values** - A colour, size or spacing that is not a token does not ship",
+        "**Every component has states** - Default, hover, focus, active, disabled, loading, error"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Discovery Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "design-ux-architect"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Analytics Reporter",
+      "phase": 0,
+      "phase_name": "Intelligence and Discovery",
+      "task_reference": "phase-0.data-landscape",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "0 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [],
+      "dependencies": [],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Data Landscape Audit for phase 0 of the Intelligence and Discovery phase.",
+      "acceptance_criteria": [
+        "Data Landscape Audit answers the phase objective without inventing scope.",
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "references": [],
+      "must_pass": [
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Discovery Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "support-analytics-reporter"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Senior Project Manager",
+      "phase": 1,
+      "phase_name": "Strategy and Architecture",
+      "task_reference": "phase-1.task-list",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "4 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "dependencies": [
+        "phase-0 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Task List for phase 1 of the Strategy and Architecture phase.",
+      "acceptance_criteria": [
+        "Task List answers the phase objective without inventing scope.",
+        "**No luxury features** - If it is not in the specification, it is not in the backlog",
+        "**One task, one owner** - A task maps to exactly one specialist role"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "must_pass": [
+        "**No luxury features** - If it is not in the specification, it is not in the backlog",
+        "**One task, one owner** - A task maps to exactly one specialist role"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Architecture Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "project-manager-senior"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Sprint Prioritizer",
+      "phase": 1,
+      "phase_name": "Strategy and Architecture",
+      "task_reference": "phase-1.sprint-plan",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "4 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "dependencies": [
+        "phase-0 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Sprint Plan for phase 1 of the Strategy and Architecture phase.",
+      "acceptance_criteria": [
+        "Sprint Plan answers the phase objective without inventing scope.",
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "must_pass": [
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Architecture Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "product-sprint-prioritizer"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "UX Architect",
+      "phase": 1,
+      "phase_name": "Strategy and Architecture",
+      "task_reference": "phase-1.design-tokens",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "4 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "dependencies": [
+        "phase-0 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Design Tokens for phase 1 of the Strategy and Architecture phase.",
+      "acceptance_criteria": [
+        "Design Tokens answers the phase objective without inventing scope.",
+        "**No orphan values** - A colour, size or spacing that is not a token does not ship",
+        "**Every component has states** - Default, hover, focus, active, disabled, loading, error"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "must_pass": [
+        "**No orphan values** - A colour, size or spacing that is not a token does not ship",
+        "**Every component has states** - Default, hover, focus, active, disabled, loading, error"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Architecture Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "design-ux-architect"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Brand Guardian",
+      "phase": 1,
+      "phase_name": "Strategy and Architecture",
+      "task_reference": "phase-1.brand-guidelines",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "4 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "dependencies": [
+        "phase-0 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Brand Guidelines for phase 1 of the Strategy and Architecture phase.",
+      "acceptance_criteria": [
+        "Brand Guidelines answers the phase objective without inventing scope.",
+        "**Brand never wins against accessibility** - A style that fails contrast is a defect",
+        "**Voice rules include anti-traits** - Define what the brand is not, or it drifts"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "must_pass": [
+        "**Brand never wins against accessibility** - A style that fails contrast is a defect",
+        "**Voice rules include anti-traits** - Define what the brand is not, or it drifts"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Architecture Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "design-brand-guardian"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Backend Architect",
+      "phase": 1,
+      "phase_name": "Strategy and Architecture",
+      "task_reference": "phase-1.api-contract",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "4 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "dependencies": [
+        "phase-0 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce API Contract for phase 1 of the Strategy and Architecture phase.",
+      "acceptance_criteria": [
+        "API Contract answers the phase objective without inventing scope.",
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows"
+      ],
+      "must_pass": [
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Architecture Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-backend-architect"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Frontend Developer",
+      "phase": 2,
+      "phase_name": "Foundation and Scaffolding",
+      "task_reference": "phase-2.skeleton",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "9 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "dependencies": [
+        "phase-1 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Application Skeleton for phase 2 of the Foundation and Scaffolding phase.",
+      "acceptance_criteria": [
+        "Application Skeleton answers the phase objective without inventing scope.",
+        "**No new dependency without a written case** - Include the size, the licence and the alternative",
+        "**No component outside the system** - If a need is missing, extend the contract first"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "must_pass": [
+        "**No new dependency without a written case** - Include the size, the licence and the alternative",
+        "**No component outside the system** - If a need is missing, extend the contract first"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Foundation Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-frontend-developer"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Backend Architect",
+      "phase": 2,
+      "phase_name": "Foundation and Scaffolding",
+      "task_reference": "phase-2.data-model",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "9 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "dependencies": [
+        "phase-1 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Data Model and Migration Plan for phase 2 of the Foundation and Scaffolding phase.",
+      "acceptance_criteria": [
+        "Data Model and Migration Plan answers the phase objective without inventing scope.",
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "must_pass": [
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Foundation Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-backend-architect"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "DevOps Automator",
+      "phase": 2,
+      "phase_name": "Foundation and Scaffolding",
+      "task_reference": "phase-2.pipeline",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "9 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "dependencies": [
+        "phase-1 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Delivery Pipeline for phase 2 of the Foundation and Scaffolding phase.",
+      "acceptance_criteria": [
+        "Delivery Pipeline answers the phase objective without inventing scope.",
+        "**No deployment without a green pipeline** - Red builds do not ship",
+        "**No environment without configuration parity** - Dev, staging and production differ only in values"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list"
+      ],
+      "must_pass": [
+        "**No deployment without a green pipeline** - Red builds do not ship",
+        "**No environment without configuration parity** - Dev, staging and production differ only in values"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Foundation Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-devops-automator"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Frontend Developer",
+      "phase": 3,
+      "phase_name": "Build and Iterate",
+      "task_reference": "phase-3.feature-implementation",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "12 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "dependencies": [
+        "phase-2 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Feature Implementation for phase 3 of the Build and Iterate phase.",
+      "acceptance_criteria": [
+        "Feature Implementation answers the phase objective without inventing scope.",
+        "**No new dependency without a written case** - Include the size, the licence and the alternative",
+        "**No component outside the system** - If a need is missing, extend the contract first"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "must_pass": [
+        "**No new dependency without a written case** - Include the size, the licence and the alternative",
+        "**No component outside the system** - If a need is missing, extend the contract first"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Feature Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-frontend-developer"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Backend Architect",
+      "phase": 3,
+      "phase_name": "Build and Iterate",
+      "task_reference": "phase-3.api-implementation",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "12 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "dependencies": [
+        "phase-2 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce API Implementation for phase 3 of the Build and Iterate phase.",
+      "acceptance_criteria": [
+        "API Implementation answers the phase objective without inventing scope.",
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "must_pass": [
+        "**Every write is idempotent or explicitly is not** - State which, in the contract",
+        "**No migration without a rollback plan** - Forward and backward steps are written together"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Feature Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-backend-architect"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Evidence Collector",
+      "phase": 3,
+      "phase_name": "Build and Iterate",
+      "task_reference": "phase-3.verdicts",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "12 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "dependencies": [
+        "phase-2 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Verification Verdicts for phase 3 of the Build and Iterate phase.",
+      "acceptance_criteria": [
+        "Verification Verdicts answers the phase objective without inventing scope.",
+        "**No criterion passes on assertion** - The builder's summary is not evidence",
+        "**Every defect names a file** - A defect without a location cannot be fixed"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton"
+      ],
+      "must_pass": [
+        "**No criterion passes on assertion** - The builder's summary is not evidence",
+        "**Every defect names a file** - A defect without a location cannot be fixed"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Feature Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "testing-evidence-collector"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Brand Guardian",
+      "phase": 4,
+      "phase_name": "Quality and Hardening",
+      "task_reference": "phase-4.consistency-audit",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "15 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "dependencies": [
+        "phase-3 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Brand Consistency Audit for phase 4 of the Quality and Hardening phase.",
+      "acceptance_criteria": [
+        "Brand Consistency Audit answers the phase objective without inventing scope.",
+        "**Brand never wins against accessibility** - A style that fails contrast is a defect",
+        "**Voice rules include anti-traits** - Define what the brand is not, or it drifts"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "must_pass": [
+        "**Brand never wins against accessibility** - A style that fails contrast is a defect",
+        "**Voice rules include anti-traits** - Define what the brand is not, or it drifts"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Production Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "design-brand-guardian"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Evidence Collector",
+      "phase": 4,
+      "phase_name": "Quality and Hardening",
+      "task_reference": "phase-4.regression-verdicts",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "15 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "dependencies": [
+        "phase-3 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Regression Verdicts for phase 4 of the Quality and Hardening phase.",
+      "acceptance_criteria": [
+        "Regression Verdicts answers the phase objective without inventing scope.",
+        "**No criterion passes on assertion** - The builder's summary is not evidence",
+        "**Every defect names a file** - A defect without a location cannot be fixed"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "must_pass": [
+        "**No criterion passes on assertion** - The builder's summary is not evidence",
+        "**Every defect names a file** - A defect without a location cannot be fixed"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Production Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "testing-evidence-collector"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Reality Checker",
+      "phase": 4,
+      "phase_name": "Quality and Hardening",
+      "task_reference": "phase-4.release-verdict",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "15 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "dependencies": [
+        "phase-3 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Release Verdict for phase 4 of the Quality and Hardening phase.",
+      "acceptance_criteria": [
+        "Release Verdict answers the phase objective without inventing scope.",
+        "**The sole authority** - No other agent may overrule your production gate",
+        "**No waivers without a name** - An accepted risk is signed by a person, not a gate"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "must_pass": [
+        "**The sole authority** - No other agent may overrule your production gate",
+        "**No waivers without a name** - An accepted risk is signed by a person, not a gate"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Production Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "testing-reality-checker"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Performance Benchmarker",
+      "phase": 4,
+      "phase_name": "Quality and Hardening",
+      "task_reference": "phase-4.benchmark-report",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "15 artefact(s) produced in the earlier phases; 4 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "dependencies": [
+        "phase-3 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Performance Benchmark Report for phase 4 of the Quality and Hardening phase.",
+      "acceptance_criteria": [
+        "Performance Benchmark Report answers the phase objective without inventing scope.",
+        "**The threshold is agreed before the measurement** - Never after",
+        "**p95 and p99 are reported, not p50 alone** - The tail is the experience"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts"
+      ],
+      "must_pass": [
+        "**The threshold is agreed before the measurement** - Never after",
+        "**p95 and p99 are reported, not p50 alone** - The tail is the experience"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Production Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "testing-performance-benchmarker"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "DevOps Automator",
+      "phase": 5,
+      "phase_name": "Launch and Growth",
+      "task_reference": "phase-5.release",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "19 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "dependencies": [
+        "phase-4 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Release Record for phase 5 of the Launch and Growth phase.",
+      "acceptance_criteria": [
+        "Release Record answers the phase objective without inventing scope.",
+        "**No deployment without a green pipeline** - Red builds do not ship",
+        "**No environment without configuration parity** - Dev, staging and production differ only in values"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "must_pass": [
+        "**No deployment without a green pipeline** - Red builds do not ship",
+        "**No environment without configuration parity** - Dev, staging and production differ only in values"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Launch Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "engineering-devops-automator"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Analytics Reporter",
+      "phase": 5,
+      "phase_name": "Launch and Growth",
+      "task_reference": "phase-5.launch-monitoring",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "19 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "dependencies": [
+        "phase-4 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Launch Monitoring Plan for phase 5 of the Launch and Growth phase.",
+      "acceptance_criteria": [
+        "Launch Monitoring Plan answers the phase objective without inventing scope.",
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "must_pass": [
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Launch Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "support-analytics-reporter"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Growth Hacker",
+      "phase": 5,
+      "phase_name": "Launch and Growth",
+      "task_reference": "phase-5.growth-experiments",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "19 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "dependencies": [
+        "phase-4 gate passed"
+      ],
+      "constraints": [
+        "Group: Growth Team",
+        "Activation: from phase 5"
+      ],
+      "what_is_needed": "Produce Growth Experiment Backlog for phase 5 of the Launch and Growth phase.",
+      "acceptance_criteria": [
+        "Growth Experiment Backlog answers the phase objective without inventing scope.",
+        "**One constraint at a time** - Two simultaneous changes prove nothing",
+        "**Every experiment has a metric and a threshold** - Decided before the test"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "must_pass": [
+        "**One constraint at a time** - Two simultaneous changes prove nothing",
+        "**Every experiment has a metric and a threshold** - Decided before the test"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Launch Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "marketing-growth-hacker"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Content Creator",
+      "phase": 5,
+      "phase_name": "Launch and Growth",
+      "task_reference": "phase-5.content-pieces",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "19 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "dependencies": [
+        "phase-4 gate passed"
+      ],
+      "constraints": [
+        "Group: Growth Team",
+        "Activation: from phase 5"
+      ],
+      "what_is_needed": "Produce Launch Content Pieces for phase 5 of the Launch and Growth phase.",
+      "acceptance_criteria": [
+        "Launch Content Pieces answers the phase objective without inventing scope.",
+        "**No claim the product cannot substantiate** - Legal and credibility risk",
+        "**No generic superlatives** - \"Best\", \"revolutionary\" and \"seamless\" are banned"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "must_pass": [
+        "**No claim the product cannot substantiate** - Legal and credibility risk",
+        "**No generic superlatives** - \"Best\", \"revolutionary\" and \"seamless\" are banned"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Launch Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "marketing-content-creator"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Social Media Strategist",
+      "phase": 5,
+      "phase_name": "Launch and Growth",
+      "task_reference": "phase-5.campaign-plan",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "19 artefact(s) produced in the earlier phases; 5 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "dependencies": [
+        "phase-4 gate passed"
+      ],
+      "constraints": [
+        "Group: Growth Team",
+        "Activation: from phase 5"
+      ],
+      "what_is_needed": "Produce Campaign Plan for phase 5 of the Launch and Growth phase.",
+      "acceptance_criteria": [
+        "Campaign Plan answers the phase objective without inventing scope.",
+        "**Adapt, never duplicate** - Each platform version follows its native format",
+        "**One owner per channel** - Ambiguity produces silence"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict"
+      ],
+      "must_pass": [
+        "**Adapt, never duplicate** - Each platform version follows its native format",
+        "**One owner per channel** - Ambiguity produces silence"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Launch Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "marketing-social-media-strategist"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Sprint Prioritizer",
+      "phase": 6,
+      "phase_name": "Operate and Evolve",
+      "task_reference": "phase-6.iteration-plan",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "24 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "dependencies": [
+        "phase-5 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Iteration Plan for phase 6 of the Operate and Evolve phase.",
+      "acceptance_criteria": [
+        "Iteration Plan answers the phase objective without inventing scope.",
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "must_pass": [
+        "**One rubric for everything** - No item is scored by exception",
+        "**The formula is public** - Every order can be recomputed from the published numbers"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Operate Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "product-sprint-prioritizer"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Analytics Reporter",
+      "phase": 6,
+      "phase_name": "Operate and Evolve",
+      "task_reference": "phase-6.operating-review",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "24 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "dependencies": [
+        "phase-5 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Operating Review for phase 6 of the Operate and Evolve phase.",
+      "acceptance_criteria": [
+        "Operating Review answers the phase objective without inventing scope.",
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "must_pass": [
+        "**Metric definition first** - No number is reported without its formula and window",
+        "**Check instrumentation before trusting the trend** - State the confidence"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Operate Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "support-analytics-reporter"
+    },
+    {
+      "from_agent": "agents-orchestrator",
+      "to_agent": "Executive Summary Generator",
+      "phase": 6,
+      "phase_name": "Operate and Evolve",
+      "task_reference": "phase-6.executive-summary",
+      "priority": "High",
+      "timestamp": "2026-12-28T19:59:06Z",
+      "project": "Agency Runtime Demonstration",
+      "current_state": "24 artefact(s) produced in the earlier phases; 3 artefact(s) declared for this phase.",
+      "relevant_files": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "dependencies": [
+        "phase-5 gate passed"
+      ],
+      "constraints": [
+        "Group: Core Team",
+        "Activation: always"
+      ],
+      "what_is_needed": "Produce Executive Summary for phase 6 of the Operate and Evolve phase.",
+      "acceptance_criteria": [
+        "Executive Summary answers the phase objective without inventing scope.",
+        "**The decision is the first line** - Never below the fold",
+        "**No unstated caveats** - Every risk that could change the decision is stated"
+      ],
+      "references": [
+        "phase-0.data-landscape",
+        "phase-0.opportunity-framing",
+        "phase-0.pipeline-status",
+        "phase-0.user-flows",
+        "phase-1.api-contract",
+        "phase-1.brand-guidelines",
+        "phase-1.design-tokens",
+        "phase-1.sprint-plan",
+        "phase-1.task-list",
+        "phase-2.data-model",
+        "phase-2.pipeline",
+        "phase-2.skeleton",
+        "phase-3.api-implementation",
+        "phase-3.feature-implementation",
+        "phase-3.verdicts",
+        "phase-4.benchmark-report",
+        "phase-4.consistency-audit",
+        "phase-4.regression-verdicts",
+        "phase-4.release-verdict",
+        "phase-5.campaign-plan",
+        "phase-5.content-pieces",
+        "phase-5.growth-experiments",
+        "phase-5.launch-monitoring",
+        "phase-5.release"
+      ],
+      "must_pass": [
+        "**The decision is the first line** - Never below the fold",
+        "**No unstated caveats** - Every risk that could change the decision is stated"
+      ],
+      "evidence_required": [
+        "Each acceptance criterion tied to a verifiable artefact",
+        "The rule references that justify the approach"
+      ],
+      "next_handoff": "Quality gate 'Operate Gate' reviews this artefact before the next phase.",
+      "from_slug": "agents-orchestrator",
+      "to_slug": "support-executive-summary-generator"
+    }
+  ],
+  "escalations": [],
+  "gate_history": [
+    {
+      "gate_id": "discovery-gate",
+      "name": "Discovery Gate",
+      "phase": 0,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "support-executive-summary-generator"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "user-flows",
+          "kind": "artifact",
+          "artifact": "phase-0.user-flows",
+          "description": "The user flow map exists and names the primary journey.",
+          "status": "pass",
+          "detail": "phase-0.user-flows was produced"
+        },
+        {
+          "criterion_id": "data-landscape",
+          "kind": "artifact",
+          "artifact": "phase-0.data-landscape",
+          "description": "The available signals are audited before they are relied upon.",
+          "status": "pass",
+          "detail": "phase-0.data-landscape was produced"
+        },
+        {
+          "criterion_id": "opportunity-framing",
+          "kind": "artifact",
+          "artifact": "phase-0.opportunity-framing",
+          "description": "The opportunity is framed against a scored backlog.",
+          "status": "pass",
+          "detail": "phase-0.opportunity-framing was produced"
+        },
+        {
+          "criterion_id": "audit-depth",
+          "kind": "min-length",
+          "artifact": "phase-0.data-landscape",
+          "description": "The data audit is substantive rather than a stub.",
+          "status": "pass",
+          "detail": "2358 characters, 600 required"
+        }
+      ]
+    },
+    {
+      "gate_id": "architecture-gate",
+      "name": "Architecture Gate",
+      "phase": 1,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "agents-orchestrator",
+        "testing-reality-checker"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "task-list",
+          "kind": "artifact",
+          "artifact": "phase-1.task-list",
+          "description": "The specification is decomposed into owned, ordered tasks.",
+          "status": "pass",
+          "detail": "phase-1.task-list was produced"
+        },
+        {
+          "criterion_id": "api-contract",
+          "kind": "artifact",
+          "artifact": "phase-1.api-contract",
+          "description": "The service boundary is contracted before implementation.",
+          "status": "pass",
+          "detail": "phase-1.api-contract was produced"
+        },
+        {
+          "criterion_id": "brand",
+          "kind": "artifact",
+          "artifact": "phase-1.brand-guidelines",
+          "description": "The brand identity is defined before launch surfaces are built.",
+          "status": "pass",
+          "detail": "phase-1.brand-guidelines was produced"
+        },
+        {
+          "criterion_id": "sprint-plan",
+          "kind": "artifact",
+          "artifact": "phase-1.sprint-plan",
+          "description": "The sprint is ordered and scored.",
+          "status": "pass",
+          "detail": "phase-1.sprint-plan was produced"
+        },
+        {
+          "criterion_id": "task-depth",
+          "kind": "min-length",
+          "artifact": "phase-1.task-list",
+          "description": "The task list carries real decomposition rather than a headline.",
+          "status": "pass",
+          "detail": "2713 characters, 800 required"
+        },
+        {
+          "criterion_id": "task-criteria",
+          "kind": "section",
+          "artifact": "phase-1.task-list",
+          "description": "Every task states measurable acceptance criteria.",
+          "status": "pass",
+          "detail": "section 'Acceptance Criteria' is present"
+        }
+      ]
+    },
+    {
+      "gate_id": "foundation-gate",
+      "name": "Foundation Gate",
+      "phase": 2,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "testing-evidence-collector"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "pipeline",
+          "kind": "artifact",
+          "artifact": "phase-2.pipeline",
+          "description": "The delivery pipeline is defined and gated.",
+          "status": "pass",
+          "detail": "phase-2.pipeline was produced"
+        },
+        {
+          "criterion_id": "skeleton",
+          "kind": "artifact",
+          "artifact": "phase-2.skeleton",
+          "description": "The application skeleton runs.",
+          "status": "pass",
+          "detail": "phase-2.skeleton was produced"
+        },
+        {
+          "criterion_id": "data-model",
+          "kind": "artifact",
+          "artifact": "phase-2.data-model",
+          "description": "The data model and migration plan exist.",
+          "status": "pass",
+          "detail": "phase-2.data-model was produced"
+        },
+        {
+          "criterion_id": "pipeline-scope",
+          "kind": "min-items",
+          "artifact": "phase-2.pipeline",
+          "description": "The pipeline definition lists its full set of stages.",
+          "status": "pass",
+          "detail": "4 deliverable item(s), 3 required"
+        }
+      ]
+    },
+    {
+      "gate_id": "feature-gate",
+      "name": "Feature Gate",
+      "phase": 3,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "agents-orchestrator"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "features",
+          "kind": "artifact",
+          "artifact": "phase-3.feature-implementation",
+          "description": "The backlog features are implemented against the contracted interface.",
+          "status": "pass",
+          "detail": "phase-3.feature-implementation was produced"
+        },
+        {
+          "criterion_id": "api",
+          "kind": "artifact",
+          "artifact": "phase-3.api-implementation",
+          "description": "The contracted endpoints are implemented.",
+          "status": "pass",
+          "detail": "phase-3.api-implementation was produced"
+        },
+        {
+          "criterion_id": "verdicts",
+          "kind": "artifact",
+          "artifact": "phase-3.verdicts",
+          "description": "Every completed task carries a verification verdict.",
+          "status": "pass",
+          "detail": "phase-3.verdicts was produced"
+        },
+        {
+          "criterion_id": "verdict-coverage",
+          "kind": "min-items",
+          "artifact": "phase-3.verdicts",
+          "description": "The verdict log covers the task set rather than a single task.",
+          "status": "pass",
+          "detail": "3 deliverable item(s), 3 required"
+        }
+      ]
+    },
+    {
+      "gate_id": "production-gate",
+      "name": "Production Gate",
+      "phase": 4,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "testing-reality-checker"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "verdict",
+          "kind": "artifact",
+          "artifact": "phase-4.release-verdict",
+          "description": "The reality checker has issued a release verdict.",
+          "status": "pass",
+          "detail": "phase-4.release-verdict was produced"
+        },
+        {
+          "criterion_id": "regression",
+          "kind": "artifact",
+          "artifact": "phase-4.regression-verdicts",
+          "description": "The regression suite has been re-verified.",
+          "status": "pass",
+          "detail": "phase-4.regression-verdicts was produced"
+        },
+        {
+          "criterion_id": "brand",
+          "kind": "artifact",
+          "artifact": "phase-4.consistency-audit",
+          "description": "The surfaces are consistent with the brand definition.",
+          "status": "pass",
+          "detail": "phase-4.consistency-audit was produced"
+        },
+        {
+          "criterion_id": "ready",
+          "kind": "contains",
+          "artifact": "phase-4.release-verdict",
+          "description": "The release verdict is positive.",
+          "status": "pass",
+          "detail": "contains 'VERDICT: READY'"
+        },
+        {
+          "criterion_id": "no-blocking",
+          "kind": "not-contains",
+          "artifact": "phase-4.release-verdict",
+          "description": "No blocking condition is carried into production.",
+          "status": "pass",
+          "detail": "does not contain 'VERDICT: NOT READY'"
+        }
+      ]
+    },
+    {
+      "gate_id": "launch-gate",
+      "name": "Launch Gate",
+      "phase": 5,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "agents-orchestrator",
+        "support-analytics-reporter"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "release",
+          "kind": "artifact",
+          "artifact": "phase-5.release",
+          "description": "The release is deployed through the pipeline and recorded.",
+          "status": "pass",
+          "detail": "phase-5.release was produced"
+        },
+        {
+          "criterion_id": "monitoring",
+          "kind": "artifact",
+          "artifact": "phase-5.launch-monitoring",
+          "description": "The launch is observed from the first minute.",
+          "status": "pass",
+          "detail": "phase-5.launch-monitoring was produced"
+        },
+        {
+          "criterion_id": "content",
+          "kind": "min-items",
+          "artifact": "phase-5.content-pieces",
+          "description": "The launch has content across more than one surface.",
+          "status": "pass",
+          "detail": "3 deliverable item(s), 3 required"
+        }
+      ]
+    },
+    {
+      "gate_id": "operate-gate",
+      "name": "Operate Gate",
+      "phase": 6,
+      "attempt": 1,
+      "status": "pass",
+      "keepers": [
+        "agents-orchestrator"
+      ],
+      "evaluated_at": "2026-12-28T19:59:06Z",
+      "criteria": [
+        {
+          "criterion_id": "summary",
+          "kind": "artifact",
+          "artifact": "phase-6.executive-summary",
+          "description": "The stakeholders received a decision document.",
+          "status": "pass",
+          "detail": "phase-6.executive-summary was produced"
+        },
+        {
+          "criterion_id": "review",
+          "kind": "artifact",
+          "artifact": "phase-6.operating-review",
+          "description": "The operating signals were reviewed against the baseline.",
+          "status": "pass",
+          "detail": "phase-6.operating-review was produced"
+        },
+        {
+          "criterion_id": "decision",
+          "kind": "contains",
+          "artifact": "phase-6.executive-summary",
+          "description": "The summary names a decision rather than a status.",
+          "status": "pass",
+          "detail": "contains '**Decision**:'"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "slug": "agents-orchestrator",
+      "name": "Agents Orchestrator",
+      "division": "specialized",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "project-manager-senior",
+      "name": "Senior Project Manager",
+      "division": "project-management",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "product-sprint-prioritizer",
+      "name": "Sprint Prioritizer",
+      "division": "product",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "design-ux-architect",
+      "name": "UX Architect",
+      "division": "design",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "design-brand-guardian",
+      "name": "Brand Guardian",
+      "division": "design",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "engineering-frontend-developer",
+      "name": "Frontend Developer",
+      "division": "engineering",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "engineering-backend-architect",
+      "name": "Backend Architect",
+      "division": "engineering",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "engineering-devops-automator",
+      "name": "DevOps Automator",
+      "division": "engineering",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "testing-evidence-collector",
+      "name": "Evidence Collector",
+      "division": "testing",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "testing-reality-checker",
+      "name": "Reality Checker",
+      "division": "testing",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "testing-performance-benchmarker",
+      "name": "Performance Benchmarker",
+      "division": "testing",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "support-analytics-reporter",
+      "name": "Analytics Reporter",
+      "division": "support",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "support-executive-summary-generator",
+      "name": "Executive Summary Generator",
+      "division": "support",
+      "group": "Core Team",
+      "activation": {
+        "kind": "always",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "marketing-growth-hacker",
+      "name": "Growth Hacker",
+      "division": "marketing",
+      "group": "Growth Team",
+      "activation": {
+        "kind": "phase",
+        "from_phase": 5
+      }
+    },
+    {
+      "slug": "marketing-content-creator",
+      "name": "Content Creator",
+      "division": "marketing",
+      "group": "Growth Team",
+      "activation": {
+        "kind": "phase",
+        "from_phase": 5
+      }
+    },
+    {
+      "slug": "marketing-social-media-strategist",
+      "name": "Social Media Strategist",
+      "division": "marketing",
+      "group": "Growth Team",
+      "activation": {
+        "kind": "phase",
+        "from_phase": 5
+      }
+    },
+    {
+      "slug": "design-ui-designer",
+      "name": "UI Designer",
+      "division": "design",
+      "group": "Support Team",
+      "activation": {
+        "kind": "on-demand",
+        "from_phase": null
+      }
+    },
+    {
+      "slug": "support-infrastructure-maintainer",
+      "name": "Infrastructure Maintainer",
+      "division": "support",
+      "group": "Support Team",
+      "activation": {
+        "kind": "on-demand",
+        "from_phase": null
+      }
+    }
+  ],
+  "error": ""
+}
