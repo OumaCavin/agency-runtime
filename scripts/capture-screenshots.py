@@ -83,6 +83,13 @@ def main() -> int:
             page.wait_for_selector("#agent-list .agent", timeout=15000)
             written.append(capture(page, "01-dashboard.png", output))
 
+            # A search that matches nothing, with the reason and the way out.
+            page.fill("#agent-search", "zzz-no-such-specialist")
+            page.wait_for_timeout(600)
+            written.append(capture(page, "10-search-empty.png", output))
+            page.fill("#agent-search", "")
+            page.wait_for_timeout(400)
+
             # Filter the roster by division and search.
             page.click("#division-chips .chip:nth-child(2)")
             page.wait_for_timeout(350)
@@ -117,31 +124,57 @@ def main() -> int:
             page.wait_for_timeout(400)
             written.append(capture(page, "07-artefact-viewer.png", output))
 
+            # Open a handoff and read its acceptance criteria.
+            page.click("#handoff-list .handoff-row")
+            page.wait_for_selector("#viewer .prose", timeout=10000)
+            page.wait_for_timeout(400)
+            written.append(capture(page, "08-handoff-viewer.png", output))
+
+            # The keyboard shortcut list.
+            page.keyboard.press("?")
+            page.wait_for_selector("#shortcuts-dialog[open]", timeout=5000)
+            page.wait_for_timeout(300)
+            written.append(capture(page, "09-shortcuts.png", output))
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(250)
+
             # The mobile layout.
             mobile_context = browser.new_context(viewport=MOBILE, device_scale_factor=SCALE)
             mobile_page = mobile_context.new_page()
             mobile_page.goto(base, wait_until="networkidle")
             mobile_page.wait_for_selector("#agent-list .agent", timeout=15000)
             mobile_page.wait_for_timeout(400)
-            written.append(capture(mobile_page, "08-mobile.png", output))
+            written.append(capture(mobile_page, "11-mobile.png", output))
             mobile_context.close()
 
             # The JSON API in the browser.
             api_page = context.new_page()
             api_page.goto(f"{base}/api/catalog", wait_until="networkidle")
             api_page.wait_for_timeout(300)
-            written.append(capture(api_page, "09-api.png", output))
+            written.append(capture(api_page, "12-api.png", output))
             api_page.close()
 
             context.close()
 
-            # The static demo site, when it has been built.
-            static_index = Path(args.static) / "index.html"
+            # The static demo site and the gallery, when they have been built.
+            static_dir = Path(args.static)
+            static_index = static_dir / "index.html"
             if static_index.exists():
-                static_page = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE).new_page()
+                static_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
+                static_page = static_context.new_page()
                 static_page.goto(static_index.resolve().as_uri(), wait_until="networkidle")
                 static_page.wait_for_timeout(700)
-                written.append(capture(static_page, "10-static-demo.png", output))
+                written.append(capture(static_page, "13-static-demo.png", output))
+                static_context.close()
+
+            gallery = static_dir / "gallery.html"
+            if gallery.exists():
+                gallery_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
+                gallery_page = gallery_context.new_page()
+                gallery_page.goto(gallery.resolve().as_uri(), wait_until="networkidle")
+                gallery_page.wait_for_timeout(700)
+                written.append(capture(gallery_page, "14-gallery.png", output))
+                gallery_context.close()
 
             browser.close()
     finally:
