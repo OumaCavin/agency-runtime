@@ -13,7 +13,8 @@ from __future__ import annotations
 import argparse
 import sys
 import threading
-from http.server import ThreadingHTTPServer
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -34,6 +35,16 @@ def start_server(catalog, settings) -> Tuple[ThreadingHTTPServer, int]:
 
     store = RunStore()
     handler = make_handler(catalog, settings, store)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    return httpd, httpd.server_address[1]
+
+
+def start_static_server(directory: Path) -> Tuple[ThreadingHTTPServer, int]:
+    """Serve the built site over HTTP so the browser can read its data."""
+
+    handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
@@ -157,24 +168,35 @@ def main() -> int:
             context.close()
 
             # The static demo site and the gallery, when they have been built.
+            # They are served over HTTP, because a browser refuses to read the
+            # data document of a page that was opened as a local file.
             static_dir = Path(args.static)
             static_index = static_dir / "index.html"
             if static_index.exists():
-                static_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
-                static_page = static_context.new_page()
-                static_page.goto(static_index.resolve().as_uri(), wait_until="networkidle")
-                static_page.wait_for_timeout(700)
-                written.append(capture(static_page, "13-static-demo.png", output))
-                static_context.close()
+                static_httpd, static_port = start_static_server(static_dir)
+                static_url = f"http://127.0.0.1:{static_port}"
+                try:
+                    static_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
+                    static_page = static_context.new_page()
+                    static_page.goto(f"{static_url}/index.html", wait_until="networkidle")
+                    static_page.wait_for_selector("#agent-list .agent", timeout=15000)
+                    static_page.wait_for_timeout(500)
+                    written.append(capture(static_page, "13-static-demo.png", output))
 
-            gallery = static_dir / "gallery.html"
-            if gallery.exists():
-                gallery_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
-                gallery_page = gallery_context.new_page()
-                gallery_page.goto(gallery.resolve().as_uri(), wait_until="networkidle")
-                gallery_page.wait_for_timeout(700)
-                written.append(capture(gallery_page, "14-gallery.png", output))
-                gallery_context.close()
+                    gallery = static_dir / "gallery.html"
+                    if gallery.exists():
+                        gallery_context = browser.new_context(viewport=DESKTOP, device_scale_factor=SCALE)
+                        gallery_page = gallery_context.new_page()
+                        gallery_page.goto(f"{static_url}/gallery.html", wait_until="networkidle")
+                        gallery_page.wait_for_selector(".gallery-grid img", timeout=15000)
+                        gallery_page.wait_for_timeout(700)
+                        written.append(capture(gallery_page, "14-gallery.png", output))
+                        gallery_context.close()
+
+                    static_context.close()
+                finally:
+                    static_httpd.shutdown()
+                    static_httpd.server_close()
 
             browser.close()
     finally:
