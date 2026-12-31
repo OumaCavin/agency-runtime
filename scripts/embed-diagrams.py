@@ -8,9 +8,9 @@ blocks so they are readable in context as well.
 Every embedded diagram is preceded by a marker comment:
 
     <!-- mermaid:name.mmd -->
-    `mermaid
+    ```mermaid
     ...the diagram...
-    `
+    ```
 
 This script rewrites the content of each block from its diagram file, so the
 documents and the files cannot drift apart. Run it without arguments to
@@ -23,15 +23,15 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DIAGRAM_DIR = REPO_ROOT / "docs" / "diagrams"
 DOCUMENTS = ("README.md", "ARCHITECTURE.md", "UPSTREAM-NOTES.md")
 MARKER_PREFIX = "<!-- mermaid:"
 MARKER_SUFFIX = " -->"
-FENCE = "`mermaid"
-CLOSE_FENCE = "`"
+FENCE = "```mermaid"
+CLOSE_FENCE = "```"
 
 
 def find_markers(text: str) -> List[Tuple[int, int, str]]:
@@ -61,28 +61,75 @@ def render_block(name: str) -> str:
     return f"{FENCE}\n{body}\n{CLOSE_FENCE}"
 
 
-def embed(text: str) -> str:
-    """Refresh every embedded diagram from its diagram file."""
+def marker_name(line: str) -> Optional[str]:
+    """Return the diagram name of a marker line, or None."""
 
-    for start, end, name in reversed(find_markers(text)):
-        block = render_block(name)
-        head = text[:end]
-        tail = text[end:]
-        stripped = tail.lstrip("\n")
-        offset = len(tail) - len(stripped)
-        if stripped.startswith(FENCE):
-            closing = stripped.find("\n" + CLOSE_FENCE)
-            if closing == -1:
-                raise ValueError(f"unterminated mermaid block after {name}")
-            tail_end = end + offset + closing + 1 + len(CLOSE_FENCE)
-            remainder = text[tail_end:].lstrip("\n")
-        else:
-            remainder = stripped.lstrip("\n")
-        if remainder:
-            text = head + "\n\n" + block + "\n\n" + remainder
-        else:
-            text = head + "\n\n" + block + "\n"
-    return text
+    stripped = line.strip()
+    if not stripped.startswith(MARKER_PREFIX) or not stripped.endswith(MARKER_SUFFIX):
+        return None
+    return stripped[len(MARKER_PREFIX) : -len(MARKER_SUFFIX)].strip()
+
+
+def is_fence_open(stripped: str) -> bool:
+    """Report whether a line opens a Mermaid fence."""
+
+    return stripped.startswith("`") and "mermaid" in stripped
+
+
+def is_fence_line(stripped: str) -> bool:
+    """Report whether a line is a fence or a stray backtick."""
+
+    if not stripped:
+        return False
+    if is_fence_open(stripped):
+        return True
+    return set(stripped) == {"`"}
+
+
+def embed(text: str) -> str:
+    """Rewrite every embedded diagram from its diagram file."""
+
+    lines = text.split("\n")
+    result: List[str] = []
+    index = 0
+
+    while index < len(lines):
+        line = lines[index]
+        name = marker_name(line)
+        if name is None:
+            result.append(line)
+            index += 1
+            continue
+
+        result.append(line)
+        index += 1
+
+        # Drop whatever block used to follow the marker, including a block
+        # written with a single backtick and any stray backtick lines.
+        inside = False
+        while index < len(lines):
+            stripped = lines[index].strip()
+            if is_fence_open(stripped):
+                inside = True
+                index += 1
+                continue
+            if inside:
+                if set(stripped) == {"`"} and stripped:
+                    inside = False
+                index += 1
+                continue
+            if is_fence_line(stripped) or not stripped:
+                index += 1
+                continue
+            break
+
+        while result and not result[-1].strip():
+            result.pop()
+        result.append("")
+        result.append(render_block(name))
+        result.append("")
+
+    return "\n".join(result)
 
 
 def main() -> int:
