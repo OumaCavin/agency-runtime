@@ -1,0 +1,20 @@
+flowchart TD
+    push["Push or pull request on main"] --> validate["Corpus and repository checks"]
+    push --> test["Test suite on Python 3.9 to 3.12"]
+    push --> messages["Commit message and author check"]
+
+    validate --> pages["Build the static demo"]
+    test --> pages
+    pages --> publish["Publish to GitHub Pages"]
+
+    test --> image["Build the container image"]
+    image --> health["Start the image and read the health endpoint"]
+    health --> registry["Push the image to the container registry"]
+
+    registry --> render["Render web service"]
+    registry --> koyeb["Koyeb service"]
+    registry --> local["Local docker run"]
+
+    schedule["Scheduled screenshot capture"] --> shots["Screenshots of the running application"]
+    shots --> commit["Commit the refreshed screenshots"]
+    commit --> pages

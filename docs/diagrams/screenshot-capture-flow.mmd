@@ -1,0 +1,9 @@
+flowchart TD
+    start["Start the dashboard in process"] --> drive["Drive it with a headless browser"]
+    drive --> watch["Watch the console, the page errors and the requests"]
+    watch --> shots["Write the images into docs/screenshots"]
+    shots --> guard{"Any console error?"}
+    guard -->|"yes"| fail["Fail the capture"]
+    guard -->|"no"| site["Build the static demo site"]
+    site --> gallery["Publish the gallery with the images"]
+    gallery --> pages["GitHub Pages serves the gallery"]

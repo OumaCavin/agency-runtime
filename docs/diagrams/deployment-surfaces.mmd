@@ -1,0 +1,12 @@
+flowchart LR
+    repo["Repository"] --> pages["GitHub Pages: static demo and gallery"]
+    repo --> image["Container image in the registry"]
+    repo --> streamlit["Streamlit Community Cloud: engine in a Streamlit front end"]
+
+    image --> render["Render: the live engine, API and dashboard"]
+    image --> koyeb["Koyeb: the live engine from the image"]
+
+    pages -->|"always on"| visitor["Visitor"]
+    render -->|"spins down when idle"| visitor
+    koyeb -->|"spins down when idle"| visitor
+    streamlit -->|"sleeps without traffic"| visitor

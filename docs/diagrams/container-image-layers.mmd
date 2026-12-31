@@ -1,0 +1,10 @@
+flowchart TD
+    base["Base image: python 3.12 slim"] --> pkg["Install the agency runtime package"]
+    pkg --> corpus["Copy the corpus of agent definitions"]
+    corpus --> user["Run as an unprivileged user"]
+    user --> health["Health check on the API health endpoint"]
+    health --> serve["Start the API and the dashboard"]
+
+    serve --> api["JSON API"]
+    serve --> ui["Dashboard in the browser"]
+    serve --> streamlit["Streamlit front end"]
