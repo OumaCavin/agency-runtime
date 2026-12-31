@@ -16,7 +16,6 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
 
 permissions:
   contents: read
@@ -28,6 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Resolve the image name
+        id: names
+        run: echo "image=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
       - name: Set up Buildx
         uses: docker/setup-buildx-action@v3
@@ -46,13 +49,13 @@ jobs:
           context: .
           push: false
           load: true
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:ci
+          tags: ${{ env.REGISTRY }}/${{ steps.names.outputs.image }}:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Check that the image answers the health endpoint
         run: |
-          docker run -d --name agency-runtime -p 8765:8765 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:ci
+          docker run -d --name agency-runtime -p 8765:8765 ${{ env.REGISTRY }}/${{ steps.names.outputs.image }}:ci
           for attempt in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:8765/api/health > /dev/null; then
               echo "The image answered the health endpoint."
@@ -73,7 +76,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ steps.names.outputs.image }}:latest
+            ${{ env.REGISTRY }}/${{ steps.names.outputs.image }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
