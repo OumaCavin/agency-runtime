@@ -49,6 +49,117 @@
     }, 5200);
   }
 
+  /* ---------- announcements ---------- */
+
+  function announceRoster(count) {
+    var line = el("roster-status");
+    if (!line) { return; }
+    if (!count) {
+      line.textContent = "No specialist matches the current filter";
+      line.className = "status-line warn";
+      return;
+    }
+    line.textContent = count + (count === 1 ? " specialist" : " specialists") + " available";
+    line.className = "status-line";
+  }
+
+  function showAlert(message) {
+    var region = el("alert-region");
+    if (!region) { return; }
+    region.textContent = message;
+    region.classList.add("visible");
+    window.clearTimeout(Number(region.dataset.timer));
+    region.dataset.timer = String(window.setTimeout(function () {
+      region.textContent = "";
+      region.classList.remove("visible");
+    }, 9000));
+  }
+
+  function renderRosterError() {
+    var container = clear(el("agent-list"));
+    var box = node("div", "error-state");
+    box.appendChild(node("strong", null, "The roster could not be loaded"));
+    box.appendChild(node("p", null, "The catalogue did not answer. The runs already stored are unaffected."));
+    var retry = node("button", "ghost small", "Try again");
+    retry.setAttribute("type", "button");
+    retry.onclick = function () {
+      skeleton(el("agent-list"), 4);
+      loadAgents();
+    };
+    box.appendChild(retry);
+    container.appendChild(box);
+    announceRoster(0);
+  }
+
+  function focusViewer() {
+    var viewer = el("viewer");
+    if (!viewer) { return; }
+    try {
+      viewer.focus({ preventScroll: true });
+    } catch (error) {
+      viewer.focus();
+    }
+  }
+
+  /* ---------- shareable view state ---------- */
+
+  function readUrlState() {
+    var hash = window.location.hash || "";
+    if (hash.indexOf("#roster") !== 0) { return; }
+    var query = hash.slice("#roster".length).replace(/^\?/, "");
+    query.split("&").forEach(function (pair) {
+      if (!pair) { return; }
+      var parts = pair.split("=");
+      var key = decodeURIComponent(parts[0] || "");
+      var value = decodeURIComponent(parts.slice(1).join("=") || "");
+      if (key === "division") { state.division = value || "all"; }
+      if (key === "q") { state.query = value || ""; }
+    });
+  }
+
+  function updateUrlState() {
+    var parts = ["division=" + encodeURIComponent(state.division)];
+    if (state.query) { parts.push("q=" + encodeURIComponent(state.query)); }
+    var next = "#roster?" + parts.join("&");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", next);
+    } else {
+      window.location.hash = next;
+    }
+  }
+
+  function copyCurrentLink() {
+    updateUrlState();
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        toast("Link to this view copied.", "success");
+      }).catch(function () {
+        toast(url, "error");
+      });
+    } else {
+      toast(url, "error");
+    }
+  }
+
+  /* ---------- keyboard ---------- */
+
+  function openShortcuts() {
+    var dialog = el("shortcuts-dialog");
+    if (!dialog) { return; }
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) { dialog.showModal(); }
+    } else {
+      dialog.setAttribute("open", "open");
+    }
+  }
+
+  function closeShortcuts() {
+    var dialog = el("shortcuts-dialog");
+    if (!dialog || !dialog.open) { return; }
+    if (typeof dialog.close === "function") { dialog.close(); } else { dialog.removeAttribute("open"); }
+  }
+
   /* ---------- data store ---------- */
 
   function api(path) {
@@ -155,7 +266,7 @@
         renderAgents(agents);
       })
       .catch(function () {
-        renderAgents([]);
+        renderRosterError();
       });
   }
 
@@ -163,7 +274,7 @@
     var container = clear(el("division-chips"));
     var all = node("button", "chip" + (state.division === "all" ? " active" : ""), "All");
     all.setAttribute("type", "button");
-    all.onclick = function () { state.division = "all"; renderDivisions(); loadAgents(); };
+    all.onclick = function () { state.division = "all"; renderDivisions(); updateUrlState(); loadAgents(); };
     container.appendChild(all);
 
     state.divisions.forEach(function (division) {
@@ -171,7 +282,7 @@
       chip.setAttribute("type", "button");
       var count = node("span", "count", String(division.agent_count));
       chip.appendChild(count);
-      chip.onclick = function () { state.division = division.key; renderDivisions(); loadAgents(); };
+      chip.onclick = function () { state.division = division.key; renderDivisions(); updateUrlState(); loadAgents(); };
       container.appendChild(chip);
     });
   }
@@ -180,6 +291,7 @@
     var container = el("agent-list");
     clear(container);
     agents = agents || state.agents || [];
+    announceRoster(agents.length);
     if (!agents.length) {
       var empty = node("div", "empty-state");
       empty.appendChild(node("strong", null, "No specialist matches"));
@@ -372,6 +484,7 @@
     viewer.appendChild(prose);
     el("copy-artifact").classList.add("hidden");
     el("download-artifact").classList.add("hidden");
+    focusViewer();
   }
 
   function openArtifact(runId, artifactId) {
@@ -395,7 +508,9 @@
       el("copy-artifact").dataset.run = runId;
       el("download-artifact").dataset.artifact = artifactId;
       el("download-artifact").dataset.run = runId;
+      focusViewer();
     }).catch(function (error) {
+      showAlert(error.message || "The artefact could not be opened.");
       toast(error.message || "The artefact could not be opened.", "error");
     });
   }
@@ -435,6 +550,40 @@
     viewer.appendChild(prose);
     el("copy-artifact").classList.add("hidden");
     el("download-artifact").classList.add("hidden");
+    focusViewer();
+  }
+
+  /* ---------- run progress ---------- */
+
+  function startRunProgress(button) {
+    var host = el("run-progress");
+    if (!host) { return; }
+    window.clearInterval(Number(host.dataset.timer));
+    host.textContent = "";
+    var spinner = node("span", "spinner");
+    spinner.setAttribute("aria-hidden", "true");
+    host.appendChild(spinner);
+    host.appendChild(node("span", null, "Running the pipeline"));
+    var clock = node("span", "clock", "0.0s");
+    host.appendChild(clock);
+    host.classList.add("visible");
+    var started = Date.now();
+    host.dataset.timer = String(window.setInterval(function () {
+      clock.textContent = ((Date.now() - started) / 1000).toFixed(1) + "s";
+    }, 100));
+    el("ops-panel").setAttribute("aria-busy", "true");
+    if (button) { button.setAttribute("aria-busy", "true"); }
+  }
+
+  function stopRunProgress(button) {
+    var host = el("run-progress");
+    if (host) {
+      window.clearInterval(Number(host.dataset.timer));
+      host.textContent = "";
+      host.classList.remove("visible");
+    }
+    el("ops-panel").setAttribute("aria-busy", "false");
+    if (button) { button.setAttribute("aria-busy", "false"); }
   }
 
   /* ---------- actions ---------- */
@@ -463,20 +612,26 @@
     el("run-status").className = "badge running";
 
     var project = el("project-name").value.trim() || "Agency Runtime Demonstration";
+    startRunProgress(button);
 
     store.start(state.selected, project).then(function (run) {
       state.run = run;
       renderRun(run);
       toast("Pipeline finished: " + run.status, run.status === "completed" ? "success" : "error");
+      if (run.status !== "completed") {
+        showAlert("The pipeline finished with the status " + run.status + ". Open the phase log for the gate that stopped it.");
+      }
       return store.runs();
     }).then(function (runs) {
       renderHistory(runs);
     }).catch(function (error) {
+      showAlert(error.message || "The pipeline could not be completed.");
       toast(error.message || "The pipeline could not be completed.", "error");
     }).then(function () {
       state.busy = false;
       button.disabled = false;
       label.textContent = original;
+      stopRunProgress(button);
     });
   }
 
@@ -533,8 +688,14 @@
   /* ---------- boot ---------- */
 
   function boot() {
+    readUrlState();
     skeleton(el("agent-list"), 4);
     skeleton(el("runbook-list"), 2);
+
+    if (MODE === "static") {
+      var gallery = el("gallery-link");
+      if (gallery) { gallery.hidden = false; }
+    }
 
     store.stats().then(function (stats) {
       renderStats(stats);
@@ -560,13 +721,20 @@
 
     var search = el("agent-search");
     var timer = null;
+    search.value = state.query;
     search.oninput = function (event) {
       state.query = event.target.value;
       window.clearTimeout(timer);
-      timer = window.setTimeout(loadAgents, 140);
+      timer = window.setTimeout(function () {
+        updateUrlState();
+        loadAgents();
+      }, 140);
     };
 
     el("run-button").onclick = runPipeline;
+    el("copy-link").onclick = copyCurrentLink;
+    el("shortcuts-open").onclick = openShortcuts;
+    el("shortcuts-dialog").addEventListener("close", closeShortcuts);
     el("refresh-runs").onclick = refreshRuns;
     el("copy-artifact").onclick = copyArtifact;
     el("download-artifact").onclick = downloadArtifact;
@@ -594,11 +762,29 @@
     }
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "/" && document.activeElement !== search) {
+      var node = event.target;
+      var typing = node && (node.tagName === "INPUT" || node.tagName === "TEXTAREA" || node.isContentEditable);
+      if (event.key === "/" && document.activeElement !== search && !typing) {
         event.preventDefault();
         search.focus();
-      } else if (event.key === "Escape") {
+        return;
+      }
+      if (event.key === "?" && !typing) {
+        event.preventDefault();
+        openShortcuts();
+        return;
+      }
+      if (event.key === "Escape") {
+        closeShortcuts();
         el("viewer-close").click();
+        return;
+      }
+      if (!typing && (event.key === "c" || event.key === "C")) {
+        copyArtifact();
+        return;
+      }
+      if (!typing && (event.key === "d" || event.key === "D")) {
+        downloadArtifact();
       }
     });
   }

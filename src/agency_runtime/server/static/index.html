@@ -27,9 +27,13 @@
     <button type="button" class="topnav-link" data-target="roster-panel">Roster</button>
     <button type="button" class="topnav-link" data-target="ops-panel">Scenarios</button>
     <button type="button" class="topnav-link" data-target="runs-panel">Runs</button>
+    <a class="topnav-link" id="gallery-link" href="/gallery.html" hidden>Screenshots</a>
+    <button type="button" class="topnav-link" id="shortcuts-open" aria-haspopup="dialog">Shortcuts</button>
   </nav>
   <div class="stats" id="stats" aria-label="Catalogue summary"></div>
 </header>
+
+<div id="alert-region" class="alert-region" role="alert" aria-atomic="true"></div>
 
 <main id="main" class="layout">
   <section class="panel" id="roster-panel" aria-labelledby="roster-heading">
@@ -40,6 +44,10 @@
       </div>
     </div>
     <div class="chips" id="division-chips" role="group" aria-label="Filter by division"></div>
+    <div class="roster-toolbar">
+      <p class="status-line" id="roster-status" role="status" aria-live="polite">Loading the roster</p>
+      <button type="button" class="ghost small" id="copy-link" title="Copy a link to this filtered view">Copy link</button>
+    </div>
     <div class="scroll" id="agent-list" aria-live="polite"></div>
   </section>
 
@@ -65,6 +73,8 @@
           <span class="btn-label">Run the pipeline</span>
         </button>
       </div>
+
+      <div id="run-progress" class="run-progress" role="status" aria-live="polite"></div>
 
       <div class="tabs" role="tablist" aria-label="Crew detail">
         <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="crew">Crew</button>
@@ -112,7 +122,7 @@
         <button type="button" id="viewer-close" class="ghost">Clear</button>
       </div>
     </div>
-    <div id="viewer" class="viewer">
+    <div id="viewer" class="viewer" tabindex="-1">
       <div class="empty-state">
         <strong>Nothing open</strong>
         <p>Pick an artefact, a handoff or a specialist to inspect it here.</p>
@@ -120,6 +130,21 @@
     </div>
   </section>
 </main>
+
+<dialog id="shortcuts-dialog" class="shortcuts" aria-labelledby="shortcuts-title">
+  <form method="dialog" class="shortcuts-head">
+    <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+    <button class="ghost small" value="close" aria-label="Close the shortcut list">Close</button>
+  </form>
+  <dl class="shortcuts-list">
+    <div><dt><kbd>/</kbd></dt><dd>Focus the roster search</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Clear the inspector</dd></div>
+    <div><dt><kbd>c</kbd></dt><dd>Copy the open artefact</dd></div>
+    <div><dt><kbd>d</kbd></dt><dd>Download the open artefact</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>Open this list</dd></div>
+  </dl>
+  <p class="muted shortcuts-note">Every artefact, handoff and specialist also opens with Enter or Space.</p>
+</dialog>
 
 <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
 
