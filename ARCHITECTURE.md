@@ -6,28 +6,6 @@ see [UPSTREAM-NOTES.md](UPSTREAM-NOTES.md).
 
 <!-- mermaid:system-context.mmd -->
 
-`mermaid
-flowchart LR
-  operator["Operator"] --> dashboard["Dashboard<br/>HTML, CSS, JavaScript"]
-  operator --> cli["Command line<br/>agency"]
-  operator --> streamlit["Streamlit front end<br/>streamlit_app.py"]
-
-  dashboard --> api["JSON API<br/>server/app.py"]
-  api --> engine["Runtime engine<br/>orchestrator"]
-  cli --> engine
-  streamlit --> engine
-
-  engine --> corpus["Corpus<br/>agents, divisions, playbooks, runbooks"]
-  engine --> provider["Provider<br/>deterministic or HTTP"]
-  provider --> model["OpenAI compatible<br/>chat completion endpoint"]
-  engine --> pkg["Run package<br/>brief, gate report, trace, artefacts, handoffs"]
-
-  classDef store fill:#1f2937,stroke:#60a5fa,color:#e5e7eb
-  classDef engineBox fill:#312e81,stroke:#818cf8,color:#e5e7eb
-  class corpus,pkg store
-  class engine,provider engineBox
-`
-
 ```mermaid
 flowchart LR
   operator["Operator"] --> dashboard["Dashboard<br/>HTML, CSS, JavaScript"]
@@ -49,10 +27,6 @@ flowchart LR
   class corpus,pkg store
   class engine,provider engineBox
 ```
-
-`
-
-`
 
 ## Layers
 
@@ -72,47 +46,6 @@ testable without a server and the server testable without a pipeline.
 
 <!-- mermaid:layered-architecture.mmd -->
 
-`mermaid
-flowchart TB
-  subgraph interface["Interface layer"]
-    cmd["cli.py"]
-    api["server/app.py"]
-    static["server/static"]
-    stapp["streamlit_app.py"]
-  end
-
-  subgraph deliverables["Deliverables layer"]
-    writer["deliverables/pipeline.py"]
-    render["deliverables/renderers.py"]
-  end
-
-  subgraph orchestration["Orchestration layer"]
-    engine["orchestrator/engine.py"]
-    handoff["orchestrator/handoff.py"]
-    providers["orchestrator/providers.py"]
-  end
-
-  subgraph team["Team layer"]
-    builder["team/builder.py"]
-  end
-
-  subgraph catalogue["Catalogue layer"]
-    loader["catalog/loader.py"]
-    models["catalog/models.py"]
-    frontmatter["catalog/frontmatter.py"]
-  end
-
-  corpus["corpus/ on disk"]
-
-  interface --> deliverables
-  interface --> orchestration
-  deliverables --> orchestration
-  orchestration --> team
-  orchestration --> catalogue
-  team --> catalogue
-  catalogue --> corpus
-`
-
 ```mermaid
 flowchart TB
   subgraph interface["Interface layer"]
@@ -153,10 +86,6 @@ flowchart TB
   team --> catalogue
   catalogue --> corpus
 ```
-
-`
-
-`
 
 ## The catalogue layer
 
@@ -215,23 +144,6 @@ roster is preserved, so the order of work is deterministic.
 
 <!-- mermaid:team-builder.mmd -->
 
-`mermaid
-flowchart LR
-  roster["Roster groups"] --> rule{"Activation rule"}
-  rule -->|always| always["Active in every phase"]
-  rule -->|phase from N| later["Active from phase N onward"]
-  rule -->|on-demand| optional["Active only where the playbook marks the specialist optional"]
-
-  playbook["Playbook active and on-demand list"] --> meet["Intersection of three sets"]
-  appointed["Specialists the roster appointed"] --> meet
-  always --> meet
-  later --> meet
-  optional --> meet
-
-  meet --> members["Members for the phase, in roster order"]
-  members --> order["Deterministic order of work"]
-`
-
 ```mermaid
 flowchart LR
   roster["Roster groups"] --> rule{"Activation rule"}
@@ -248,10 +160,6 @@ flowchart LR
   meet --> members["Members for the phase, in roster order"]
   members --> order["Deterministic order of work"]
 ```
-
-`
-
-`
 
 ## The orchestration layer
 
@@ -298,36 +206,6 @@ criterion identifier is caught by the loader, not silently skipped.
 
 <!-- mermaid:gate-evaluation.mmd -->
 
-`mermaid
-flowchart TD
-  criterion["One gate criterion evaluated"] --> kind{"Criterion kind"}
-  kind -->|artifact| a1["Artefact declared by the phase"]
-  kind -->|min-length| l1["Artefact length against the minimum"]
-  kind -->|min-items| i1["Deliverables section against the minimum"]
-  kind -->|section| s1["Required heading present"]
-  kind -->|contains| c1["Required string present"]
-  kind -->|not-contains| n1["Forbidden string absent"]
-  kind -->|count| t1["Artefacts produced against the minimum"]
-
-  a1 --> producer{"Producer activated in this phase?"}
-  producer -->|no| skip["Outcome: skip"]
-  producer -->|yes| pass["Outcome: pass"]
-  l1 --> pass
-  i1 --> pass
-  s1 --> pass
-  c1 --> pass
-  n1 --> pass
-  t1 --> pass
-
-  a1 -.-> fail["Outcome: fail"]
-  l1 -.-> fail
-  i1 -.-> fail
-  s1 -.-> fail
-  c1 -.-> fail
-  n1 -.-> fail
-  t1 -.-> fail
-`
-
 ```mermaid
 flowchart TD
   criterion["One gate criterion evaluated"] --> kind{"Criterion kind"}
@@ -357,10 +235,6 @@ flowchart TD
   n1 -.-> fail
   t1 -.-> fail
 ```
-
-`
-
-`
 
 ### Handoffs
 
@@ -375,36 +249,6 @@ quality bar, because the runtime constructs the envelope.
 
 <!-- mermaid:handoff-sequence.mmd -->
 
-`mermaid
-sequenceDiagram
-  autonumber
-  participant O as Agents Orchestrator
-  participant T as Team builder
-  participant P as Provider
-  participant S as Specialist
-  participant G as Quality gate
-  participant D as Deliverables writer
-
-  O->>T: resolve the crew for the phase
-  T-->>O: activated members in roster order
-  loop for each activated specialist
-    O->>S: handoff envelope with context and acceptance criteria
-    O->>P: artefact request with the upstream inputs
-    P-->>O: artefact content
-    O->>O: store the artefact and its metadata
-  end
-  O->>G: evaluate the phase gate against the artefacts
-  G-->>O: verdict with every criterion outcome
-  alt gate passes
-    O->>D: phase recorded as passed
-  else gate fails and attempts remain
-    O->>P: repeat with the failure report attached
-  else retry budget exhausted
-    O->>D: escalation written into the package
-  end
-  O->>D: write the run package
-`
-
 ```mermaid
 sequenceDiagram
   autonumber
@@ -434,10 +278,6 @@ sequenceDiagram
   end
   O->>D: write the run package
 ```
-
-`
-
-`
 
 ### Providers
 
@@ -472,26 +312,6 @@ the tests depend on them:
 
 <!-- mermaid:provider-abstraction.mmd -->
 
-`mermaid
-flowchart TB
-  request["AgentRequest<br/>definition, task, phase context,<br/>upstream inputs, criteria, feedback"] --> protocol["Provider protocol<br/>complete returns an AgentResponse"]
-  protocol --> deterministic["Deterministic provider"]
-  protocol --> http["HTTP provider"]
-
-  deterministic --> d1["No network needed"]
-  deterministic --> d2["Fixed sections: context, objective,<br/>approach, deliverables, criteria,<br/>risks, decision, evidence, status"]
-  deterministic --> d3["Remediation section on a retry"]
-
-  http --> h1["OpenAI compatible chat completion"]
-  http --> h2["The definition becomes the system prompt"]
-
-  d1 --> response["AgentResponse<br/>content, provider, model"]
-  d2 --> response
-  d3 --> response
-  h1 --> response
-  h2 --> response
-`
-
 ```mermaid
 flowchart TB
   request["AgentRequest<br/>definition, task, phase context,<br/>upstream inputs, criteria, feedback"] --> protocol["Provider protocol<br/>complete returns an AgentResponse"]
@@ -511,10 +331,6 @@ flowchart TB
   h1 --> response
   h2 --> response
 ```
-
-`
-
-`
 
 ## The deliverables layer
 
@@ -555,22 +371,6 @@ place as a run started from the command line.
 
 <!-- mermaid:dashboard-architecture.mmd -->
 
-`mermaid
-flowchart TB
-  browser["Browser"] --> page["static/index.html"]
-  page --> css["static/styles.css"]
-  page --> appjs["static/app.js"]
-  appjs --> store["Store abstraction"]
-  store -->|live mode| api["/api/ endpoints on the local server"]
-  store -->|static mode| baked["data/site.json"]
-  appjs --> markdown["static/markdown.js"]
-  markdown --> panels["Roster, scenarios, runs, inspector"]
-  api --> panels
-  baked --> panels
-  panels --> chrome["Toasts, skeletons, keyboard shortcuts,<br/>responsive grid"]
-  favicon["static/favicon.svg"] --> page
-`
-
 ```mermaid
 flowchart TB
   browser["Browser"] --> page["static/index.html"]
@@ -586,34 +386,11 @@ flowchart TB
   panels --> chrome["Toasts, skeletons, keyboard shortcuts,<br/>responsive grid"]
   favicon["static/favicon.svg"] --> page
 ```
-
-`
-
-`
 
 ## Data flow of one run
 
 <!-- mermaid:run-data-flow.mmd -->
 
-`mermaid
-flowchart TD
-  slug["Runbook slug"] --> scenario["catalog.runbook: scenario and phases"]
-  scenario --> built["team.build_team: crew with activation rules"]
-  built --> phases{"For each phase"}
-  phases -->|yes| playbook["catalog.playbooks: the phase playbook"]
-  playbook --> members["team.members_for_phase: activated members"]
-  members --> envelope["build_handoff: the transfer envelope"]
-  envelope --> request["provider.complete: the artefact"]
-  request --> stored["artifacts: content by artefact id"]
-  stored --> gate["evaluate_gate: the verdict"]
-  gate --> again{"Verdict fails and attempts remain?"}
-  again -->|yes| feedback["Feedback: the failed criteria"]
-  feedback --> request
-  again -->|no| escalate["Escalation written"]
-  phases -->|no| package["write_package"]
-  package --> files["Brief, gate report, trace, run.json, artefacts, handoffs"]
-`
-
 ```mermaid
 flowchart TD
   slug["Runbook slug"] --> scenario["catalog.runbook: scenario and phases"]
@@ -633,9 +410,77 @@ flowchart TD
   package --> files["Brief, gate report, trace, run.json, artefacts, handoffs"]
 ```
 
-`
+## Delivery
 
-`
+The repository carries three workflows. The CI workflow validates the corpus
+and the repository, runs the test suite and checks the commit messages. The
+Pages workflow builds the static demo and the screenshot gallery and
+publishes them. The container workflow builds the image, starts it, reads the
+health endpoint and publishes it to the container registry.
+
+<!-- mermaid:ci-cd-pipeline.mmd -->
+
+```mermaid
+flowchart TD
+    push["Push or pull request on main"] --> validate["Corpus and repository checks"]
+    push --> test["Test suite on Python 3.9 to 3.12"]
+    push --> messages["Commit message and author check"]
+
+    validate --> pages["Build the static demo"]
+    test --> pages
+    pages --> publish["Publish to GitHub Pages"]
+
+    test --> image["Build the container image"]
+    image --> health["Start the image and read the health endpoint"]
+    health --> registry["Push the image to the container registry"]
+
+    registry --> render["Render web service"]
+    registry --> koyeb["Koyeb service"]
+    registry --> local["Local docker run"]
+
+    schedule["Scheduled screenshot capture"] --> shots["Screenshots of the running application"]
+    shots --> commit["Commit the refreshed screenshots"]
+    commit --> pages
+```
+
+The container image is the portable artefact of the project. It carries the
+package, the corpus and the static interface, it runs as an unprivileged
+user, and it answers a health check so a platform can decide when the
+service is ready.
+
+<!-- mermaid:container-image-layers.mmd -->
+
+```mermaid
+flowchart TD
+    base["Base image: python 3.12 slim"] --> pkg["Install the agency runtime package"]
+    pkg --> corpus["Copy the corpus of agent definitions"]
+    corpus --> user["Run as an unprivileged user"]
+    user --> health["Health check on the API health endpoint"]
+    health --> serve["Start the API and the dashboard"]
+
+    serve --> api["JSON API"]
+    serve --> ui["Dashboard in the browser"]
+    serve --> streamlit["Streamlit front end"]
+```
+
+The screenshots are evidence rather than decoration. The capture script starts
+the application in process, drives it with a headless browser, fails on any
+console error, page error or dropped request, and publishes the images both
+in the repository and in the gallery of the static build.
+
+<!-- mermaid:screenshot-capture-flow.mmd -->
+
+```mermaid
+flowchart TD
+    start["Start the dashboard in process"] --> drive["Drive it with a headless browser"]
+    drive --> watch["Watch the console, the page errors and the requests"]
+    watch --> shots["Write the images into docs/screenshots"]
+    shots --> guard{"Any console error?"}
+    guard -->|"yes"| fail["Fail the capture"]
+    guard -->|"no"| site["Build the static demo site"]
+    site --> gallery["Publish the gallery with the images"]
+    gallery --> pages["GitHub Pages serves the gallery"]
+```
 
 ## Diagrams
 
@@ -660,6 +505,10 @@ its diagrams have drifted apart.
 | [provider-abstraction.mmd](docs/diagrams/provider-abstraction.mmd) | The provider contract and its two implementations |
 | [dashboard-architecture.mmd](docs/diagrams/dashboard-architecture.mmd) | The store abstraction, the panels and the markdown renderer |
 | [deployment-topology.mmd](docs/diagrams/deployment-topology.mmd) | The pipelines and the deployment surfaces |
+| [deployment-surfaces.mmd](docs/diagrams/deployment-surfaces.mmd) | Which surface runs what, and which one never sleeps |
+| [ci-cd-pipeline.mmd](docs/diagrams/ci-cd-pipeline.mmd) | The checks, the Pages build and the container image |
+| [container-image-layers.mmd](docs/diagrams/container-image-layers.mmd) | The layers of the image and what the container starts |
+| [screenshot-capture-flow.mmd](docs/diagrams/screenshot-capture-flow.mmd) | How the images are taken, guarded and published |
 | [repository-layout.mmd](docs/diagrams/repository-layout.mmd) | The modules of the repository |
 
 ## Extension points

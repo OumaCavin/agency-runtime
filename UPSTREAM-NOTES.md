@@ -140,20 +140,6 @@ The failure handling is stated as explicitly as the success criteria:
 
 <!-- mermaid:gate-failure-policy.mmd -->
 
-`mermaid
-flowchart TD
-  fail["Gate fails"] --> report["Gate keeper writes a specific failure report"]
-  report --> route["Orchestrator routes the failure to the responsible agents"]
-  route --> loop["Failed items re-enter the development and verification loop"]
-  loop --> budget{"Re-attempts below the maximum of three?"}
-  budget -->|yes| loop
-  budget -->|no| escalate["Escalation raised to the named owner"]
-  escalate --> decision["The owner decides"]
-  decision --> fix["Fix"]
-  decision --> descope["Descope"]
-  decision --> risk["Accept with risk"]
-`
-
 ```mermaid
 flowchart TD
   fail["Gate fails"] --> report["Gate keeper writes a specific failure report"]
@@ -167,10 +153,6 @@ flowchart TD
   decision --> descope["Descope"]
   decision --> risk["Accept with risk"]
 ```
-
-`
-
-`
 
 Three ideas in that block drive the design of this runtime: **the failure
 report is written**, **the retry budget is bounded**, and **the final

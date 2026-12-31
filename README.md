@@ -10,17 +10,24 @@
 [![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org)
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
-[![Render](https://img.shields.io/badge/Render-46E3B3?style=for-the-badge&logo=render&logoColor=white)](https://render.com)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-159957?style=for-the-badge&logo=githubpages&logoColor=white)](https://pages.github.com)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
+[![GitHub Container Registry](https://img.shields.io/badge/GHCR-2496ED?style=for-the-badge&logo=github&logoColor=white)](https://ghcr.io)
+[![Render](https://img.shields.io/badge/Render-46E3B3?style=for-the-badge&logo=render&logoColor=white)](https://render.com)
+[![Koyeb](https://img.shields.io/badge/Koyeb-0A7BBF?style=for-the-badge&logo=koyeb&logoColor=white)](https://koyeb.com)
+[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev)
+[![Mermaid](https://img.shields.io/badge/Mermaid-0E7490?style=for-the-badge&logo=mermaid&logoColor=white)](https://mermaid.js.org)
 
-[![Live dashboard](https://img.shields.io/badge/live%20dashboard-online-3ddc97?style=for-the-badge)](https://oumacavin.github.io/agency-runtime/)
-[![Streamlit app](https://img.shields.io/badge/streamlit%20app-live-ff4b4b?style=for-the-badge)](https://agency-runtime.streamlit.app/)
+[![Live dashboard](https://img.shields.io/badge/dashboard-online-3ddc97?style=for-the-badge)](https://oumacavin.github.io/agency-runtime/)
+[![Screenshot gallery](https://img.shields.io/badge/gallery-published-3ddc97?style=for-the-badge)](https://oumacavin.github.io/agency-runtime/gallery.html)
+[![Container image](https://img.shields.io/badge/image-ghcr.io-2088FF?style=for-the-badge)](https://ghcr.io/oumacavin/agency-runtime)
 [![Tests](https://img.shields.io/badge/tests-79%20passing-3ddc97?style=for-the-badge)](https://github.com/OumaCavin/agency-runtime/actions)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-f59e0b?style=for-the-badge)](https://github.com/OumaCavin/agency-runtime/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-3ddc97?style=for-the-badge)](LICENSE)
 
 [![Deploy to Streamlit Cloud](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io)
 [![Deploy to Render](https://img.shields.io/badge/deploy%20to%20Render-46E3B3?style=for-the-badge&logo=render&logoColor=white)](https://render.com/deploy?repo=https://github.com/OumaCavin/agency-runtime)
+[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=docker&name=agency-runtime&image=ghcr.io/oumacavin/agency-runtime:latest)
 
 The Agency Runtime reads a corpus of agent definitions, assembles a crew from a
 runbook roster, drives the work through a seven phase pipeline with quality
@@ -37,14 +44,18 @@ gate report and the execution trace of the run.
 | Surface | Address | What it runs | Availability |
 |---------|---------|--------------|--------------|
 | GitHub Pages | [oumacavin.github.io/agency-runtime](https://oumacavin.github.io/agency-runtime/) | The full dashboard, reading a baked run | Always on, rebuilt by CI on every push |
-| Streamlit Community Cloud | [agency-runtime.streamlit.app](https://agency-runtime.streamlit.app/) | The live engine in a native Streamlit front end | Free tier, the app sleeps after twelve hours of inactivity |
-| Render | [Deploy the service](https://render.com/deploy?repo=https://github.com/OumaCavin/agency-runtime) | The live engine, its API and its dashboard | Free tier, the service spins down after fifteen minutes |
+| Screenshot gallery | [oumacavin.github.io/agency-runtime/gallery.html](https://oumacavin.github.io/agency-runtime/gallery.html) | Every screen of the working application, published by the same build | Always on |
+| Container image | [ghcr.io/oumacavin/agency-runtime](https://ghcr.io/oumacavin/agency-runtime) | The engine, its API and the dashboard in one image | Published on every push to `main` |
+| Render | [Deploy the blueprint](https://render.com/deploy?repo=https://github.com/OumaCavin/agency-runtime) | The live engine from the container image | Free tier, the service spins down after fifteen minutes |
+| Koyeb | [Deploy the image](https://app.koyeb.com/deploy?type=docker&name=agency-runtime&image=ghcr.io/oumacavin/agency-runtime:latest) | The live engine from the container image | Free tier, the instance sleeps after an hour |
+| Streamlit Community Cloud | [agency-runtime.streamlit.app](https://agency-runtime.streamlit.app/) | The live engine in a native Streamlit front end | The app answers with a sign in page until the owner publishes it publicly |
 
 The GitHub Pages build serves a static build of the interface, so it opens
-instantly and never shows a sleeping banner. The Streamlit app and the Render
-service run the engine itself. A free tier that sleeps is a property of the
-platform, not of the application, so the always-on link is the one to put in
-a demo.
+instantly and never shows a sleeping banner. The container image is the
+portable artefact: the same image runs on Render, on Koyeb and on any host
+with a container runtime, so a deployment is a matter of pointing a platform
+at one address. A free tier that sleeps is a property of the platform, not of
+the application, so the always-on link is the one to put in a demo.
 
 The GitHub Pages build is produced by one script from a real run of the
 pipeline, so the published site and the live application cannot drift apart:
@@ -54,6 +65,10 @@ python3 scripts/build-demo-site.py   # writes site/
 ```
 
 ## Screenshots
+
+Every screen of the working application is also published as a gallery page at
+**[oumacavin.github.io/agency-runtime/gallery.html](https://oumacavin.github.io/agency-runtime/gallery.html)**,
+built by the same pipeline that publishes the dashboard.
 
 | The dashboard | Roster search |
 |---|---|
@@ -67,13 +82,21 @@ python3 scripts/build-demo-site.py   # writes site/
 |---|---|
 | ![Running the pipeline](docs/screenshots/05-pipeline-run.png) | ![The whole run](docs/screenshots/06-pipeline-run-full.png) |
 
-| Inspecting an artefact | On a phone |
+| Inspecting an artefact | A handoff |
 |---|---|
-| ![The artefact viewer](docs/screenshots/07-artefact-viewer.png) | ![The mobile layout](docs/screenshots/08-mobile.png) |
+| ![The artefact viewer](docs/screenshots/07-artefact-viewer.png) | ![The handoff viewer](docs/screenshots/08-handoff-viewer.png) |
 
-| The JSON API | The static build |
+| Keyboard shortcuts | An empty search |
 |---|---|
-| ![The API](docs/screenshots/09-api.png) | ![The static demo](docs/screenshots/10-static-demo.png) |
+| ![The shortcut list](docs/screenshots/09-shortcuts.png) | ![The empty state](docs/screenshots/10-search-empty.png) |
+
+| On a phone | The JSON API |
+|---|---|
+| ![The mobile layout](docs/screenshots/11-mobile.png) | ![The API](docs/screenshots/12-api.png) |
+
+| The static build | The gallery |
+|---|---|
+| ![The static demo](docs/screenshots/13-static-demo.png) | ![The gallery](docs/screenshots/14-gallery.png) |
 
 The images are produced by `scripts/capture-screenshots.py`, which starts the
 dashboard in process, drives it with a headless browser and fails the build
@@ -104,23 +127,16 @@ drift apart, and the continuous integration fails when they do.
 | Provider abstraction | [provider-abstraction.mmd](docs/diagrams/provider-abstraction.mmd) | The provider contract and its two implementations |
 | Dashboard architecture | [dashboard-architecture.mmd](docs/diagrams/dashboard-architecture.mmd) | The store abstraction, the panels and the markdown renderer |
 | Deployment topology | [deployment-topology.mmd](docs/diagrams/deployment-topology.mmd) | The pipelines and the four deployment surfaces |
+| Deployment surfaces | [deployment-surfaces.mmd](docs/diagrams/deployment-surfaces.mmd) | Which surface runs what, and which one never sleeps |
+| Continuous delivery | [ci-cd-pipeline.mmd](docs/diagrams/ci-cd-pipeline.mmd) | The checks, the Pages build and the container image |
+| Container image | [container-image-layers.mmd](docs/diagrams/container-image-layers.mmd) | The layers of the image and what the container starts |
+| Screenshot capture | [screenshot-capture-flow.mmd](docs/diagrams/screenshot-capture-flow.mmd) | How the images are taken, guarded and published |
 | Repository layout | [repository-layout.mmd](docs/diagrams/repository-layout.mmd) | The modules of the repository and what each one holds |
 
 The deployment topology that the workflows produce:
 
 <!-- mermaid:run-package.mmd -->
 
-`mermaid
-flowchart TD
-  pkg["Run package"] --> brief["project-brief.md<br/>the executive brief"]
-  pkg --> gates["quality-gates.md<br/>every gate, criterion and verdict"]
-  pkg --> trace["trace.md<br/>the chronological execution trace"]
-  pkg --> state["run.json<br/>the machine readable run state"]
-  pkg --> manifest["manifest.md<br/>the index of the package"]
-  pkg --> artefacts["artifacts/<br/>one file per artefact, named by id"]
-  pkg --> handoffs["handoffs/<br/>one document per specialist boundary"]
-`
-
 ```mermaid
 flowchart TD
   pkg["Run package"] --> brief["project-brief.md<br/>the executive brief"]
@@ -131,23 +147,11 @@ flowchart TD
   pkg --> artefacts["artifacts/<br/>one file per artefact, named by id"]
   pkg --> handoffs["handoffs/<br/>one document per specialist boundary"]
 ```
-
-`
-
-`
 
 And the phase loop that every run walks through:
 
 <!-- mermaid:runtime-pipeline.mmd -->
 
-`mermaid
-flowchart TD
-  corpus["corpus/<br/>the agents, the divisions, the phases, the runbooks"] --> catalogue["Catalogue<br/>parses and validates the roster"]
-  catalogue --> builder["Team builder<br/>resolves the roster into an activated crew"]
-  builder --> engine["Phase engine<br/>runs the phases, holds the gates,<br/>escalates on failure"]
-  engine --> deliverables["Deliverables<br/>writes the brief, the gate report,<br/>the trace, the artefacts"]
-`
-
 ```mermaid
 flowchart TD
   corpus["corpus/<br/>the agents, the divisions, the phases, the runbooks"] --> catalogue["Catalogue<br/>parses and validates the roster"]
@@ -155,10 +159,6 @@ flowchart TD
   builder --> engine["Phase engine<br/>runs the phases, holds the gates,<br/>escalates on failure"]
   engine --> deliverables["Deliverables<br/>writes the brief, the gate report,<br/>the trace, the artefacts"]
 ```
-
-`
-
-`
 
 ## Why this exists
 
@@ -224,32 +224,145 @@ The Pages workflow builds the static demo and publishes it on every push to
 `main`. It is configured in [.github/workflows/pages.yml](.github/workflows/pages.yml)
 and needs no secrets beyond the repository itself.
 
+### Container image
+
+[Dockerfile](Dockerfile) builds the runtime into one image: the package, the
+corpus and the static interface, and nothing else. The image starts the API
+and the dashboard with `agency serve`, binds every interface, reads its port
+from the environment and answers `/api/health`.
+
+```bash
+docker build -t agency-runtime .
+docker run --rm -p 8765:8765 agency-runtime
+```
+
+The container workflow builds the image on every push, starts it, reads the
+health endpoint and only then publishes it to the GitHub Container Registry,
+so the published artefact is always one that answered a request.
+
+```bash
+docker pull ghcr.io/oumacavin/agency-runtime:latest
+docker run --rm -p 8765:8765 ghcr.io/oumacavin/agency-runtime:latest
+```
+
+<!-- mermaid:container-image-layers.mmd -->
+
+```mermaid
+flowchart TD
+    base["Base image: python 3.12 slim"] --> pkg["Install the agency runtime package"]
+    pkg --> corpus["Copy the corpus of agent definitions"]
+    corpus --> user["Run as an unprivileged user"]
+    user --> health["Health check on the API health endpoint"]
+    health --> serve["Start the API and the dashboard"]
+
+    serve --> api["JSON API"]
+    serve --> ui["Dashboard in the browser"]
+    serve --> streamlit["Streamlit front end"]
+```
+
+### Render
+
+[render.yaml](render.yaml) is a Render blueprint that runs the container
+image. Connect the repository to Render and the blueprint is picked up
+automatically, and every push redeploys the service. The health check is
+`/api/health`.
+
+### Koyeb
+
+Koyeb deploys the same image. The deploy button at the top of this file
+creates a service from `ghcr.io/oumacavin/agency-runtime`, and the free
+instance sleeps after an hour without traffic.
+
 ### Streamlit Community Cloud
 
-The live app is at
-**[agency-runtime.streamlit.app](https://agency-runtime.streamlit.app/)**.
 The repository carries a native Streamlit front end in
 [streamlit_app.py](streamlit_app.py), which loads the same corpus, assembles
 the same crews, runs the same pipeline and offers the run package for
 download. [requirements.txt](requirements.txt) installs the package and
 Streamlit together.
 
-To publish it, open [share.streamlit.io](https://share.streamlit.io), choose
-**Deploy an app**, pick **OumaCavin/agency-runtime** and accept the defaults.
-The main file path is `streamlit_app.py`, the requirements file path is
-`requirements.txt`, the branch is `main`, and every push to `main`
-redeploys the app. The front end is
-optional: the package itself still has no third party dependency, which is why
-Streamlit is only listed in `requirements.txt`.
+The address **[agency-runtime.streamlit.app](https://agency-runtime.streamlit.app/)**
+answers with a sign in page while the app is private, so publish it once from
+[share.streamlit.io](https://share.streamlit.io): choose **Deploy an app**,
+pick **OumaCavin/agency-runtime** and accept the defaults. The main file path
+is `streamlit_app.py`, the requirements file path is `requirements.txt`, the
+branch is `main`, and every push to `main` redeploys the app. The front end
+is optional: the package itself still has no third party dependency, which is
+why Streamlit is only listed in `requirements.txt`.
 
-### Render
+### Continuous delivery
 
-[render.yaml](render.yaml) is a Render blueprint for the live engine rather
-than the Streamlit front end. It installs the package, starts the API and the
-dashboard with `agency serve`, binds every interface through `AGENCY_HOST` and
-lets Render assign the port. The health check is `/api/health`. Connect the
-repository to Render and the blueprint is picked up automatically, and every
-push redeploys the service.
+<!-- mermaid:ci-cd-pipeline.mmd -->
+
+```mermaid
+flowchart TD
+    push["Push or pull request on main"] --> validate["Corpus and repository checks"]
+    push --> test["Test suite on Python 3.9 to 3.12"]
+    push --> messages["Commit message and author check"]
+
+    validate --> pages["Build the static demo"]
+    test --> pages
+    pages --> publish["Publish to GitHub Pages"]
+
+    test --> image["Build the container image"]
+    image --> health["Start the image and read the health endpoint"]
+    health --> registry["Push the image to the container registry"]
+
+    registry --> render["Render web service"]
+    registry --> koyeb["Koyeb service"]
+    registry --> local["Local docker run"]
+
+    schedule["Scheduled screenshot capture"] --> shots["Screenshots of the running application"]
+    shots --> commit["Commit the refreshed screenshots"]
+    commit --> pages
+```
+
+Every push to `main` runs three workflows. The CI workflow validates the
+corpus, checks the repository for forbidden content, runs the test suite on
+Python 3.9 to 3.12, and fails when a commit does not follow the message
+format. The Pages workflow builds and publishes the static demo and the
+gallery. The container workflow builds the image, starts it, reads the health
+endpoint and publishes it to the registry.
+
+### Deployment surfaces
+
+<!-- mermaid:deployment-surfaces.mmd -->
+
+```mermaid
+flowchart LR
+    repo["Repository"] --> pages["GitHub Pages: static demo and gallery"]
+    repo --> image["Container image in the registry"]
+    repo --> streamlit["Streamlit Community Cloud: engine in a Streamlit front end"]
+
+    image --> render["Render: the live engine, API and dashboard"]
+    image --> koyeb["Koyeb: the live engine from the image"]
+
+    pages -->|"always on"| visitor["Visitor"]
+    render -->|"spins down when idle"| visitor
+    koyeb -->|"spins down when idle"| visitor
+    streamlit -->|"sleeps without traffic"| visitor
+```
+
+## Interface
+
+The dashboard is one HTML page, one stylesheet and one script. The same code
+serves it in both modes, either from the Python application or from the static
+build, so the published site and the live application cannot drift apart.
+
+| Behaviour | What it does |
+|-----------|--------------|
+| Shareable view | The division filter and the search text live in the address, so a filtered roster can be linked and reopened |
+| Copy link | Copies the address of the current view to the clipboard |
+| Live result count | The roster announces how many specialists match, politely, for a screen reader as well |
+| Empty and error states | An empty search explains itself, and a failed request offers a retry instead of an empty panel |
+| Alert region | A failed run raises a visible alert that stays until it is dismissed |
+| Run progress | The elapsed time of a run is shown while the pipeline works |
+| Keyboard | `/` focuses the search, `c` copies the open artefact, `d` downloads it, `?` opens the shortcut list, `Esc` clears the inspector |
+| Reduced motion | The animations are removed when the system asks for it |
+
+The colour system is a dark blue and teal palette. Every text pair clears the
+WCAG 2.2 contrast floor of 4.5 to 1 for body text, and the accent colours
+clear 3 to 1 for interface components.
 
 ## What a run produces
 
@@ -278,31 +391,6 @@ The package on disk is the deliverable of the run:
 
 <!-- mermaid:repository-layout.mmd -->
 
-`mermaid
-flowchart TD
-  root["agency-runtime"] --> corpus["corpus/"]
-  corpus --> agents["agents/division/slug.md"]
-  corpus --> divisions["divisions.json"]
-  corpus --> playbooks["playbooks/phase-n.json"]
-  corpus --> runbooks["runbooks.json"]
-
-  root --> src["src/agency_runtime/"]
-  src --> catalog["catalog/"]
-  src --> team["team/"]
-  src --> orchestrator["orchestrator/"]
-  src --> deliverables["deliverables/"]
-  src --> server["server/"]
-  src --> cli["cli.py"]
-
-  root --> streamlitapp["streamlit_app.py"]
-  root --> renderfile["render.yaml"]
-  root --> scripts["scripts/"]
-  root --> tests["tests/"]
-  root --> examples["examples/"]
-  root --> docs["docs/"]
-  docs --> diagrams["docs/diagrams/"]
-`
-
 ```mermaid
 flowchart TD
   root["agency-runtime"] --> corpus["corpus/"]
@@ -327,36 +415,11 @@ flowchart TD
   root --> docs["docs/"]
   docs --> diagrams["docs/diagrams/"]
 ```
-
-`
-
-`
 
 ## How it works
 
 <!-- mermaid:deployment-topology.mmd -->
 
-`mermaid
-flowchart TB
-  repo["GitHub repository<br/>OumaCavin/agency-runtime"]
-
-  repo --> ciwf["CI workflow"]
-  repo --> pageswf["Pages workflow"]
-  repo --> shotswf["Screenshots workflow"]
-
-  ciwf --> checks["Corpus validation, repository check,<br/>79 tests on Python 3.9 to 3.12,<br/>commit message and author check"]
-  pageswf --> build["scripts/build-demo-site.py"]
-  build --> site["site/<br/>the static demo"]
-  site --> pages["GitHub Pages<br/>oumacavin.github.io/agency-runtime"]
-
-  shotswf --> capture["scripts/capture-screenshots.py"]
-  capture --> gallery["docs/screenshots/"]
-
-  repo --> streamlit["Streamlit Community Cloud<br/>agency-runtime.streamlit.app"]
-  repo --> render["Render blueprint<br/>render.yaml"]
-  render --> service["Live API and dashboard<br/>agency serve"]
-`
-
 ```mermaid
 flowchart TB
   repo["GitHub repository<br/>OumaCavin/agency-runtime"]
@@ -377,10 +440,6 @@ flowchart TB
   repo --> render["Render blueprint<br/>render.yaml"]
   render --> service["Live API and dashboard<br/>agency serve"]
 ```
-
-`
-
-`
 
 ### The pipeline
 
@@ -535,24 +594,6 @@ skipped when Streamlit is not installed.
 
 <!-- mermaid:pipeline-flow.mmd -->
 
-`mermaid
-flowchart TD
-  start["Runbook selected"] --> crew["Crew resolved"]
-  crew --> phase{"Next phase of the runbook"}
-  phase -->|yes| produce["Every activated specialist produces its artefact"]
-  phase -->|no| write["Run package written"]
-  produce --> gate["Quality gate evaluated against the artefacts"]
-  gate --> verdict{"Gate verdict"}
-  verdict -->|pass| record["Phase recorded as passed"]
-  record --> phase
-  verdict -->|fail| attempts{"Attempts left in the retry budget"}
-  attempts -->|yes| feedback["Failure report attached to the request"]
-  feedback --> produce
-  attempts -->|no| escalate["Escalation raised to the owner"]
-  escalate --> owner["Owner decides: fix, descope, or accept with risk"]
-  owner --> stop["Run stops"]
-`
-
 ```mermaid
 flowchart TD
   start["Runbook selected"] --> crew["Crew resolved"]
@@ -570,10 +611,6 @@ flowchart TD
   escalate --> owner["Owner decides: fix, descope, or accept with risk"]
   owner --> stop["Run stops"]
 ```
-
-`
-
-`
 
 ## License
 

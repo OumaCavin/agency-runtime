@@ -24,4 +24,8 @@ markdown.
 | [provider-abstraction.mmd](provider-abstraction.mmd) | The provider contract and its two implementations |
 | [dashboard-architecture.mmd](dashboard-architecture.mmd) | The store abstraction, the panels and the markdown renderer |
 | [deployment-topology.mmd](deployment-topology.mmd) | The pipelines and the four deployment surfaces |
+| [deployment-surfaces.mmd](deployment-surfaces.mmd) | Which surface runs what, and which one never sleeps |
+| [ci-cd-pipeline.mmd](ci-cd-pipeline.mmd) | The checks, the Pages build and the container image |
+| [container-image-layers.mmd](container-image-layers.mmd) | The layers of the image and what the container starts |
+| [screenshot-capture-flow.mmd](screenshot-capture-flow.mmd) | How the images are taken, guarded and published |
 | [repository-layout.mmd](repository-layout.mmd) | The modules of the repository and what each one holds |
