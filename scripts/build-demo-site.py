@@ -117,7 +117,16 @@ def build_payload(catalog, runbook_slug: str, project: str) -> Dict[str, object]
     return {
         "stats": catalog.stats(),
         "divisions": [division.to_dict() for division in catalog.division_list()],
-        "agents": [agent.to_dict() for agent in catalog.agent_list()],
+        # The mission and the rules are baked as well, so the static roster
+        # answers a search exactly like the live API does.
+        "agents": [
+            dict(
+                agent.to_dict(),
+                mission=agent.mission,
+                rules=agent.rules,
+            )
+            for agent in catalog.agent_list()
+        ],
         "runbooks": runbooks,
         "runs": [state.to_dict()],
         "run": run_payload,

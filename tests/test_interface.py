@@ -10,11 +10,15 @@ from __future__ import annotations
 
 import threading
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 from typing import Iterator, List, Tuple
 
 import pytest
 
 from agency_runtime.server.app import RunStore, make_handler
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CORPUS_DIR = REPO_ROOT / "corpus"
 
 pytest.importorskip("playwright.sync_api", reason="Playwright is not installed")
 
@@ -154,3 +158,60 @@ def test_the_application_reports_no_console_error(browser_page):
     page.wait_for_selector("#team-view:not(.hidden)", timeout=10000)
 
     assert problems == []
+
+
+def test_the_static_build_answers_a_search(tmp_path):
+    """The published build filters the roster in the browser, like the API does."""
+
+    import importlib.util
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    from agency_runtime.catalog.loader import load_catalog
+
+    spec = importlib.util.spec_from_file_location(
+        "build_demo_site", REPO_ROOT / "scripts" / "build-demo-site.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    catalog = load_catalog(CORPUS_DIR)
+    payload = module.build_payload(catalog, "startup-mvp", "Static build test")
+    site = tmp_path / "site"
+    module.write_site(payload, site)
+
+    handler = partial(SimpleHTTPRequestHandler, directory=str(site))
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+
+    try:
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(args=["--no-sandbox"])
+            page = browser.new_page(viewport=DESKTOP)
+            try:
+                page.goto(f"{base}/index.html", wait_until="networkidle")
+                page.wait_for_selector("#agent-list .agent", timeout=15000)
+                assert page.inner_text("#roster-status").strip() == "18 specialists available"
+
+                page.fill("#agent-search", "evidence")
+                page.wait_for_timeout(700)
+                status = page.inner_text("#roster-status").strip()
+                assert status.endswith("specialists available")
+                assert 0 < int(status.split(" ")[0]) < 18
+
+                page.fill("#agent-search", "zzz-no-such-specialist")
+                page.wait_for_timeout(700)
+                assert "No specialist matches" in page.inner_text("#roster-status")
+
+                page.goto(f"{base}/gallery.html", wait_until="networkidle")
+                page.wait_for_selector(".gallery-grid img", timeout=15000)
+                assert page.locator(".gallery-grid img").count() >= 1
+            finally:
+                browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()

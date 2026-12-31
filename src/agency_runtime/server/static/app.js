@@ -180,7 +180,30 @@
         mode: "static",
         stats: function () { return load().then(function (d) { return d.stats; }); },
         divisions: function () { return load().then(function (d) { return d.divisions; }); },
-        agents: function () { return load().then(function (d) { return d.agents; }); },
+        agents: function (division, query) {
+          return load().then(function (d) {
+            var agents = d.agents;
+            var needle = (query || "").trim().toLowerCase();
+            if (needle) {
+              agents = agents.filter(function (agent) {
+                var haystack = [
+                  agent.name,
+                  agent.description,
+                  agent.vibe,
+                  agent.division,
+                  (agent.deliverables || []).join(" "),
+                  (agent.mission || []).join(" "),
+                  (agent.rules || []).join(" ")
+                ].join(" ").toLowerCase();
+                return haystack.indexOf(needle) !== -1;
+              });
+            }
+            if (division) {
+              agents = agents.filter(function (agent) { return agent.division === division; });
+            }
+            return agents;
+          });
+        },
         runbooks: function () { return load().then(function (d) { return d.runbooks; }); },
         runbook: function (slug) {
           return load().then(function (d) {
